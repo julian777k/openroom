@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<!-- v2.1 · 2026-12-06 · 여럿이 함께 쓰기(Supabase에 값 하나씩 저장·지운 것은 표시만·옛 값 기록) / v2.0 · 2026-12-06 · UX 점검 반영(제미나이 검토 13건) / v1.9 · 2026-12-06 · 질문을 정보 화면으로 모음(기본 + 질문을 한 곳에서) / v1.8 · 2026-12-06 · 남은 빵 쓰임(나눔·빵 음료)을 할 일·질문·투표 예시에 넣음 / v1.7 · 2026-12-06 · 새 검수자 표대로 문구 78곳 고침(버튼은 명사, 묶음→목록, 대기·완료·수정 요청) / v1.6 · 2026-12-06 · 메뉴·제목을 한 단어로(할 일·콘텐츠·전략·정보·질문), 설명 문장 줄임 / v1.5 · 2026-12-06 · 전략를 질문 제목·정하면 좋은 점·지금 할 일·예시로, 빌드 인 퍼블릭 설명 추가 / v1.4 · 2026-12-06 · 대표님께 묻는 질문 18개로 다시: 브랜딩 결정마다 필요한 재료로 / v1.3 · 2026-12-06 · 화면 말 다듬기(흐름→묶음, 칸→항목, 안→제안, 기록 문장을 말하듯이) / v1.2 · 2026-12-06 · 자료 폴더 주소를 기본값으로 / v1.1 · 2026-12-06 · 들어올 때 이름만 적기(미리 넣은 역할 이름 없앰) / v1.0 · 기획안 v7: 할 일(흐름 6개) · 콘텐츠 · 전략 · 정보. 저장은 이 기기에만 -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#3A2920">
+<title>오픈 준비 작업방</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&display=swap">
+<style>
+:root {
+    --bg: #F5F3EF; --card: #FFFFFF; --ink: #2A221C; --muted: #6B6056; --line: #ECE6DC;
+    --rye: #2E2019; --rye2: #4A3427; --wheat: #C98F2E; --wheat-soft: #F6EBD6; --wheat-line: #EDE7DD; --wheat-ink: #8A5A12;
+    --cream-text: #F7EFE3; --chip: #F3EEE6; --chip-ink: #5B4A3D;
+    --wait: #8A5A12; --wait-bg: #FBF1DE; --ok: #3F7652; --ok-bg: #E5F0E8; --late: #B23E28;
+    --nav-h: 66px;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Pretendard Variable', Pretendard, system-ui, sans-serif; font-size: 16px; line-height: 1.5; letter-spacing: -0.01em; word-break: keep-all; padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 20px); }
+button, input, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+button { cursor: pointer; border: 0; background: none; padding: 0; }
+:focus-visible { outline: 3px solid var(--wheat); outline-offset: 2px; border-radius: 8px; }
+.num { font-variant-numeric: tabular-nums; }
+ol, ul { list-style: none; margin: 0; padding: 0; }
+.serif { font-family: 'Gowun Batang', serif; }
+
+/* 머리 */
+.head { color: var(--cream-text); border-radius: 0 0 28px 28px; padding: 18px 20px 20px; position: relative;
+    background: radial-gradient(circle at 20% 30%, rgba(255,255,255,.05) 0 1px, transparent 1.5px) 0 0 / 7px 7px,
+        radial-gradient(circle at 70% 60%, rgba(0,0,0,.18) 0 1px, transparent 1.5px) 0 0 / 9px 9px,
+        linear-gradient(160deg, var(--rye2), var(--rye)); }
+.head .row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.store { margin: 0; font-family: 'Gowun Batang', serif; font-size: 25px; font-weight: 700; line-height: 1.3; }
+.meta { margin-top: 6px; color: #D9C6AE; font-size: 14px; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.meta b { color: #F2C66D; }
+.meta button { display: inline-flex; align-items: center; min-height: 44px; color: #F2C66D; text-decoration: underline; text-underline-offset: 3px; font-size: 14px; }
+.tools { display: flex; gap: 6px; flex: none; }
+.tool { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16); border-radius: 12px; padding: 8px 11px; font-size: 13.5px; font-weight: 600; color: var(--cream-text); }
+.me { display: inline-flex; align-items: center; gap: 6px; }
+.bar { margin-top: 16px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.12); overflow: hidden; }
+.bar i { display: block; height: 100%; background: #E2B04A; transition: width .6s ease; }
+
+main { max-width: 1120px; margin: 0 auto; padding: 14px 12px 0; }
+.view { display: none; }
+.view.on { display: block; }
+.title { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 8px 6px 12px; }
+.title h2 { margin: 0; font-size: 21px; font-weight: 750; letter-spacing: -0.02em; }
+.title p { margin: 0; color: var(--muted); font-size: 14px; }
+.lead { margin: -4px 6px 14px; color: var(--muted); font-size: 14.5px; }
+.stack { display: grid; gap: 12px; }
+/* 단계 줄이 가로로 스크롤될 때 카드까지 넓어지지 않게 */
+.stack > *, .two > * { min-width: 0; }
+.card { background: var(--card); border-radius: 20px; padding: 18px; box-shadow: 0 1px 0 var(--line); }
+.card h3 { margin: 0; font-size: 17px; font-weight: 750; }
+.row-between { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+
+/* 버튼 */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 12px; padding: 10px 14px; font-weight: 700; font-size: 14.5px; background: var(--chip); color: var(--chip-ink); white-space: nowrap; }
+.btn.main { background: var(--rye); color: var(--cream-text); }
+.btn.ok { background: var(--ok); color: #fff; }
+.btn.line { background: transparent; border: 1px solid var(--line); }
+.btn.wide { width: 100%; padding: 14px; font-size: 16px; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.link { display: inline-flex; align-items: center; min-height: 44px; color: var(--wheat-ink); font-weight: 700; font-size: 14px; padding: 6px 0; }
+.chip { flex: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; border-radius: 999px; padding: 4px 11px; font-size: 13px; font-weight: 600; background: var(--chip); color: var(--chip-ink); }
+.chip.dark { background: var(--rye); color: var(--cream-text); }
+.chip.wait { background: var(--wait-bg); color: var(--wait); }
+.chip.ok { background: var(--ok-bg); color: var(--ok); }
+.chip.late { background: #F8E3DE; color: var(--late); }
+.chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.seg { display: flex; gap: 6px; overflow-x: auto; padding: 0 6px 12px; scrollbar-width: none; }
+.seg button { flex: none; border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 650; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
+.seg button[aria-pressed="true"] { background: var(--rye); color: var(--cream-text); box-shadow: none; }
+
+/* 단계 표시 */
+.steps { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(56px, 1fr); overflow-x: auto; margin: 14px 0 2px; }
+.steps > * { position: relative; text-align: center; font-size: 12px; line-height: 1.25; padding: 22px 1px 2px; color: var(--muted); min-width: 0; }
+.steps > *::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 14px; height: 14px; border-radius: 50%; background: var(--wheat-line); z-index: 1; }
+.steps > *::after { content: ''; position: absolute; top: 6px; left: 50%; width: 100%; height: 2px; background: var(--wheat-line); }
+.steps > *:last-child::after { display: none; }
+.steps .done::before, .steps .done::after { background: var(--wheat); }
+.steps .cur { color: var(--ink); font-weight: 700; }
+.steps .cur::before { background: #fff; box-shadow: 0 0 0 4px var(--wheat) inset, 0 0 0 5px rgba(201,143,46,.18); }
+.steps .wait::before { background: #fff; box-shadow: 0 0 0 4px #D9A445 inset; }
+.steps .review::before { background: #fff; box-shadow: 0 0 0 4px #D9A445 inset; }
+.steps .na::before { background: #fff; box-shadow: 0 0 0 2px var(--wheat-line) inset; }
+.steps .na { text-decoration: line-through; }
+.steps .unchecked::before { background: #E6CFA2; }
+
+/* 흐름 카드 */
+.flow .now { border-top: 1px dashed #E3D9CB; margin-top: 12px; padding-top: 14px; }
+.label { font-size: 12px; font-weight: 700; color: var(--wheat-ink); }
+.task { font-size: 19px; font-weight: 750; margin-top: 2px; }
+.due { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.due.late { color: var(--late); font-weight: 650; }
+.due.soon { color: var(--wait); font-weight: 650; }
+.subs { margin-top: 10px; display: grid; gap: 2px; }
+.sub { min-height: 44px; display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; text-align: left; width: 100%; font-size: 15px; }
+.sub .box { width: 20px; height: 20px; border-radius: 6px; border: 2px solid #D8CEC0; flex: none; margin-top: 1px; display: grid; place-items: center; }
+.sub.on .box { background: var(--ok); border-color: var(--ok); }
+.sub.on .box::after { content: ''; width: 9px; height: 5px; border-left: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(-45deg) translate(1px, -1px); }
+.sub.on .txt { color: var(--muted); text-decoration: line-through; }
+.sub small { display: block; color: var(--muted); font-size: 12px; text-decoration: none; }
+.shot { margin-top: 10px; display: flex; gap: 8px; align-items: flex-start; background: #FAF6EF; border-radius: 12px; padding: 10px 12px; font-size: 14px; color: #5B4A3D; }
+.shot b { color: var(--ink); }
+.statusbox { margin-top: 12px; background: var(--wait-bg); color: var(--wait); border-radius: 12px; padding: 11px 13px; font-size: 14px; font-weight: 600; }
+.statusbox.ok { background: var(--ok-bg); color: var(--ok); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; align-items: center; }
+.acts .spacer { flex: 1; }
+.collapsed { display: flex; justify-content: space-between; align-items: center; width: 100%; text-align: left; padding: 16px 18px; }
+.collapsed b { font-size: 16px; }
+.mini { display: flex; gap: 3px; }
+.mini i { width: 7px; height: 7px; border-radius: 50%; background: var(--wheat-line); display: block; }
+.mini i.done { background: var(--wheat); }
+.strip { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.strip button { flex: 1 1 140px; text-align: left; background: var(--card); border-radius: 16px; padding: 12px 14px; box-shadow: 0 1px 0 var(--line); }
+.strip b { display: block; font-size: 20px; }
+.strip span { font-size: 13px; color: var(--muted); }
+
+/* 보드 */
+.board { display: grid; gap: 12px; }
+.col h3 { font-size: 14px; color: var(--muted); margin: 0 4px 8px; }
+.bcard { display: block; width: 100%; text-align: left; background: var(--card); border-radius: 14px; padding: 12px 14px; margin-bottom: 8px; box-shadow: 0 1px 0 var(--line); }
+.bcard small { display: block; color: var(--muted); font-size: 12px; }
+
+/* 소식 */
+.feed li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; padding: 10px 0; }
+.feed li + li { border-top: 1px solid var(--line); }
+.feed small { display: block; color: var(--muted); font-size: 12px; }
+.av { width: 28px; height: 28px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 12px; font-weight: 700; color: #fff; flex: none; }
+
+/* 콘텐츠 흐름 */
+.pipe { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; text-align: center; }
+.pipe div { background: var(--chip); border-radius: 12px; padding: 10px 2px; }
+.pipe b { display: block; font-size: 20px; }
+.pipe span { font-size: 11.5px; color: var(--chip-ink); }
+.pipe .full { background: var(--rye); color: var(--cream-text); }
+.pipe .full span { color: #D9C6AE; }
+.rules { margin-top: 12px; font-size: 13.5px; color: #5B4A3D; display: grid; gap: 4px; }
+.item { padding: 12px 0; border-top: 1px solid var(--line); }
+.item:first-of-type { border-top: 0; }
+.item .t { font-weight: 650; }
+.item .m { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.item .acts { margin-top: 8px; }
+
+/* 전략 */
+.dec { display: block; width: 100%; text-align: left; }
+.dec .steps { margin-top: 10px; }
+.phase-head { display: flex; justify-content: space-between; align-items: center; margin: 14px 6px 8px; }
+.phase-head h3 { margin: 0; font-size: 15px; }
+.q { font-family: 'Gowun Batang', serif; font-size: 18px; font-weight: 700; line-height: 1.5; margin: 6px 0 10px; }
+.answer { background: #FAF6EF; border-radius: 12px; padding: 10px 12px; margin-top: 8px; font-size: 14.5px; white-space: pre-wrap; }
+.answer small { display: block; color: var(--muted); font-size: 12px; margin-top: 4px; }
+.prop { border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-top: 8px; white-space: pre-wrap; font-size: 15px; }
+.prop small { display: block; color: var(--muted); font-size: 12px; margin-top: 6px; }
+.final { background: var(--ok-bg); border-radius: 14px; padding: 12px 14px; white-space: pre-wrap; }
+
+.next { margin-top: 10px; border-radius: 10px; padding: 8px 11px; font-size: 14px; font-weight: 650; background: var(--wait-bg); color: var(--wait); }
+.next.ok { background: var(--ok-bg); color: var(--ok); }
+.bip summary { font-size: 17px; font-weight: 750; cursor: pointer; }
+.bip p { margin: 10px 0 0; font-size: 15px; }
+.sec .item:first-of-type { border-top: 0; }
+
+/* 입력 */
+.field { margin-top: 14px; }
+.field label { display: block; font-weight: 650; font-size: 15px; margin-bottom: 4px; }
+.field .hint { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+input[type=text], input[type=url], input[type=date], textarea { width: 100%; min-width: 0; border: 1px solid #E3DCD1; background: #FCFBF9; border-radius: 12px; padding: 11px 13px; font-size: 16px; }
+textarea { min-height: 84px; resize: vertical; line-height: 1.5; }
+input:focus, textarea:focus { outline: none; border-color: var(--wheat); background: #fff; box-shadow: 0 0 0 3px var(--wheat-soft); }
+.saved { font-size: 12px; color: var(--muted); margin-top: 4px; min-height: 16px; }
+.dates { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+.dates > * { min-width: 0; }
+.check-inline { display: inline-flex; gap: 6px; align-items: center; font-size: 14px; margin-top: 6px; }
+.check-inline input { width: 18px; height: 18px; accent-color: var(--wheat); }
+
+/* 아래 메뉴 */
+nav.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: grid; grid-template-columns: repeat(4, 1fr); height: calc(var(--nav-h) + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); background: rgba(255,255,255,.95); backdrop-filter: blur(12px); border-top: 1px solid var(--line); }
+nav.tabs a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: var(--muted); font-size: 12px; font-weight: 650; position: relative; }
+nav.tabs svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+nav.tabs a[aria-current] { color: var(--rye); }
+nav.tabs a[aria-current] svg { stroke-width: 2.3; }
+.badge { position: absolute; top: 8px; left: calc(50% + 6px); min-width: 18px; height: 18px; border-radius: 9px; background: var(--wheat-ink); color: #fff; font-size: 11px; display: grid; place-items: center; padding: 0 5px; }
+
+/* 보기 설정 창 */
+.pop { position: absolute; right: 16px; top: 60px; z-index: 40; width: min(300px, calc(100vw - 32px)); background: #fff; color: var(--ink); border-radius: 18px; padding: 16px; box-shadow: 0 14px 40px rgba(46,32,25,.25); }
+.pop h4 { margin: 0 0 8px; font-size: 13px; color: var(--muted); }
+.pop .segs { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--chip); border-radius: 10px; padding: 3px; margin-bottom: 14px; }
+.pop .segs button { padding: 7px 0; border-radius: 8px; font-size: 13px; font-weight: 650; }
+.pop .segs button[aria-pressed="true"] { background: var(--rye); color: var(--cream-text); }
+.sw { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; font-size: 14px; width: 100%; text-align: left; }
+.tg { width: 36px; height: 20px; border-radius: 10px; position: relative; background: #DDD3C5; flex: none; }
+.tg::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: left .2s; }
+.sw[aria-checked="true"] .tg { background: var(--wheat); }
+.sw[aria-checked="true"] .tg::after { left: 18px; }
+
+/* 아래에서 올라오는 창 */
+dialog { border: 0; padding: 0; margin: auto auto 0; width: 100%; max-width: 600px; border-radius: 26px 26px 0 0; background: #fff; color: var(--ink); max-height: 90vh; overflow: auto; }
+dialog[open] { animation: up 300ms cubic-bezier(.2,.9,.3,1); }
+dialog::backdrop { background: rgba(46,32,25,.45); }
+@keyframes up { from { transform: translateY(40px); opacity: .4; } }
+.sheet { padding: 10px 20px calc(22px + env(safe-area-inset-bottom)); }
+.grip { width: 40px; height: 5px; border-radius: 3px; background: var(--line); margin: 0 auto 14px; }
+.sheet h3 { margin: 0; font-size: 20px; font-weight: 750; }
+.sheet .sec { margin-top: 18px; }
+.sheet .sec > .label { margin-bottom: 6px; display: block; color: var(--muted); }
+.comment { padding: 10px 0; border-top: 1px solid var(--line); font-size: 14.5px; }
+.comment:first-child { border-top: 0; }
+.comment .who { font-size: 12px; color: var(--muted); display: flex; gap: 8px; align-items: center; }
+.comment .body { white-space: pre-wrap; word-break: break-word; margin-top: 2px; }
+.comment a, .item a { color: var(--wheat-ink); font-weight: 650; word-break: break-all; }
+.people { display: flex; flex-wrap: wrap; gap: 8px; }
+.person { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 999px; padding: 6px 16px 6px 6px; font-weight: 650; font-size: 16px; background: #fff; }
+.person .av { width: 34px; height: 34px; font-size: 14px; }
+.onb-list { display: grid; gap: 12px; margin-top: 12px; }
+.onb-flow b { display: block; font-size: 15px; margin-bottom: 6px; }
+.onb-flow .chips button { border-radius: 999px; padding: 7px 12px; font-size: 13.5px; font-weight: 600; background: var(--chip); color: var(--chip-ink); }
+.onb-flow .chips button[aria-pressed="true"] { background: var(--wheat-ink); color: #fff; }
+.howto { background: #FAF6EF; border-radius: 14px; padding: 12px 14px; font-size: 14.5px; }
+.howto li { padding: 2px 0 2px 14px; position: relative; }
+.howto li::before { content: ''; position: absolute; left: 2px; top: 11px; width: 5px; height: 5px; border-radius: 50%; background: var(--wheat); }
+.howto .ex { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #E3D9CB; }
+
+/* 처음 들어올 때 끝난 단계 목록이 길어도 버튼이 창 아래에 보이게 */
+.acts.stick { position: sticky; bottom: 0; background: #fff; padding: 12px 0; box-shadow: 0 -1px 0 var(--line); }
+.toast { position: fixed; left: 50%; bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 14px); z-index: 60; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; display: flex; align-items: center; gap: 12px; background: var(--rye); color: var(--cream-text); border-radius: 14px; padding: 12px 12px 12px 16px; font-size: 14px; max-width: calc(100% - 32px); width: max-content; transition: opacity .2s, transform .26s; }
+.toast.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.toast button { background: rgba(255,255,255,.14); border-radius: 9px; padding: 6px 10px; font-weight: 700; font-size: 13px; color: inherit; }
+
+@media (min-width: 900px) {
+    body { padding-bottom: 30px; padding-left: 92px; }
+    nav.tabs { top: 0; bottom: 0; right: auto; width: 92px; height: auto; grid-template-columns: 1fr; grid-auto-rows: 84px; align-content: start; padding-top: 110px; border-top: 0; border-right: 1px solid var(--line); }
+    .head { max-width: 1120px; margin: 0 auto; }
+    .two { display: grid; grid-template-columns: 1.5fr 1fr; gap: 12px; align-items: start; }
+    .board { grid-template-columns: repeat(4, 1fr); }
+    dialog { margin: auto; border-radius: 26px; }
+    .toast { bottom: 28px; }
+}
+@media (max-width: 899px) { .two { display: grid; gap: 12px; } }
+@media (max-width: 480px) { .dates { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="head" id="head">
+    <div class="row">
+        <div>
+            <h1 class="store" id="storeName"></h1>
+            <div class="meta num" id="meta"></div>
+        </div>
+        <div class="tools">
+            <button class="tool" id="folderBtn" type="button">자료</button>
+            <button class="tool" id="viewBtn" type="button" aria-expanded="false">설정</button>
+        </div>
+    </div>
+    <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+    <div class="pop" id="pop" hidden></div>
+</header>
+
+<main>
+    <section class="view" id="view-now" aria-label="할 일"></section>
+    <section class="view" id="view-content" aria-label="콘텐츠"></section>
+    <section class="view" id="view-decide" aria-label="전략"></section>
+    <section class="view" id="view-info" aria-label="정보"></section>
+</main>
+
+<nav class="tabs" aria-label="메뉴">
+    <a href="#now" data-view="now"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/><path d="M7.2 12h2.6M14.2 12h2.6"/></svg>할 일<span class="badge" id="b-now" hidden></span></a>
+    <a href="#content" data-view="content"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 17.5h2"/></svg>콘텐츠<span class="badge" id="b-content" hidden></span></a>
+    <a href="#decide" data-view="decide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h9a3 3 0 0 1 3 3V13a3 3 0 0 1-3 3H9l-4 3v-3a3 3 0 0 1-1-2.2V9.5a3 3 0 0 1 3-3"/><path d="M16 9h1.5a2.5 2.5 0 0 1 2.5 2.5v6.5l-3-2"/></svg>전략<span class="badge" id="b-decide" hidden></span></a>
+    <a href="#info" data-view="info"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M8.5 11h7M8.5 14.5h7M8.5 18h4"/></svg>정보<span class="badge" id="b-info" hidden></span></a>
+</nav>
+
+<dialog id="sheet" aria-labelledby="sheetTitle"><div class="sheet" id="sheetBody"></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastText"></span><button type="button" id="toastUndo" hidden>되돌리기</button></div>
+
+<script>
+'use strict';
+
+// ─────────── 내용 (흐름표 v3 · 같이정하기 v1 · 생각질문) ───────────
+// 단계: [짧은 이름, 이름, 세부칸[], 찍을 장면, 기한, 오래 걸림, 쓰는 법 키]
+// 기한: now=바로 / g:-14=가오픈 14일 전 / c:-14=공사 끝 14일 전 / c:0=공사 끝나는 날
+const FLOWS = [
+    { id: 'sns', name: 'SNS 시작하기', steps: [
+        ['첫 전략', '첫 전략 정하기', ['전략: 말투', '전략: 동네 검색어', '전략: 어떤 장면부터 올릴지', '전략: 영상 첫 3초'], '', 'now', 0, ''],
+        ['계정', '계정 만들기', ['매장 명의 인스타(이름이 안 정해졌으면 임시 이름)', '유튜브 쇼츠'], '', 'now', 0, ''],
+        ['프로필', '프로필 꾸미기', ['프로필 사진', '소개글', '하이라이트(공사 · 발효종 · 메뉴)'], '', 'now', 0, 'bio'],
+        ['QR·포스터', 'QR·공사장 포스터', ['인스타 QR 저장', '포스터 문구', '인쇄(레드프린팅 등)', '가림막·유리창에 붙이기'], '포스터 붙이는 손, 지나가는 사람이 보는 모습', 'now', 0, 'poster'],
+        ['당근', '당근 비즈프로필', ['비즈프로필 열기', '동네 키워드 넣기', '첫 소식 올리기'], '', 'now', 0, 'karrot'],
+        ['촬영 준비', '촬영 준비', ['매장 전체가 보이는 촬영 자리 표시', '드라이브 주차별 폴더(W01, W02…)', '릴스 자막·표지 템플릿 받기'], '바닥에 표시하는 장면(타임랩스 첫 컷)', 'now', 0, ''],
+        ['첫 2~3편', '첫 영상 2~3편 만들기', ['첫 영상 고르기', '편집·문구 부탁', '올리기', '직접 올리는 법 익히기'], '', 'now', 0, ''],
+    ]},
+    { id: 'admin', name: '간판 바꾸기', steps: [
+        ['가맹 해지', '가맹 해지·정산', ['해지 합의', '본사 장비·간판·POS 반납', '보증금·위약금 정산 확인'], '옛 간판을 내리는 날', 'now', 0, ''],
+        ['폐업 신고', '폐업 신고', ['구청·세무서에 필요 서류 전화로 확인', '서류 준비', '접수', '접수증 보관'], '서류를 정리하는 책상', 'now', 0, ''],
+        ['사업자', '사업자등록·세무', ['새 사업자등록', '인테리어 세금계산서 모아 두기(매입세액 공제)'], '새 사업자등록증을 받은 순간', 'g:-21', 0, ''],
+        ['위생교육', '위생교육·보건증', ['신규 영업자 위생교육 수료', '대표 보건증', '근무자 보건증'], '', 'g:-21', 1, ''],
+        ['영업신고', '영업신고', ['업종 정하기(제과점업·휴게음식점업)', '시설 기준 확인(구획·급배수·환기)', '신고'], '신고증을 받은 날', 'g:-14', 1, ''],
+        ['보험', '보험', ['화재보험', '영업배상책임보험', '음식물 배상 특약'], '', 'g:-7', 0, ''],
+    ]},
+    { id: 'build', name: '공사 마무리', steps: [
+        ['집기', '집기 정리', ['다시 쓸 것', '중고로 팔 것', '버릴 것'], '비어 가는 매장, 마지막으로 나가는 옛 집기', 'now', 0, ''],
+        ['공정표', '공정표·대금', ['철거·설비·전기·목공·도장·간판·장비 반입 순서', '기성금 날짜', '잔금 날짜'], '공정이 바뀔 때마다 같은 자리 타임랩스', 'now', 0, ''],
+        ['동선', '동선 확인', ['제빵실: 입고→반죽→발효→성형→굽기→식힘→매대', '콘센트·배수구 위치', '홀: 주문·결제·픽업·포장 대기', '붐비는 시간에 막히는 곳'], '바닥에 테이프로 동선을 그려 보는 장면', 'c:-14', 0, ''],
+        ['전기·소방', '전기·가스·소방', ['장비 늘린 만큼 전기 승압 신청', '가스 완비 증명', '소방 완비 증명'], '', 'c:-14', 1, ''],
+        ['준공 검수', '준공 검수', ['방수', '배수 역류', '후드 흡입', '냉난방', '조명 밝기', '차단기 부하', '모두 확인한 뒤 잔금'], '완성된 매장에 처음 조명을 켜는 순간', 'c:0', 0, ''],
+    ]},
+    { id: 'face', name: '브랜드', steps: [
+        ['이름 등록', '이름 확인·등록', ['이름 후보마다 상표 검색(특허청 무료 검색 KIPRIS)', '인스타 아이디 겹치는지', '네이버 검색 겹치는지', '확정 이름으로 계정 아이디 바꾸기'], '후보를 적은 종이(투표 콘텐츠로)', 'g:-35', 0, ''],
+        ['로고·색', '로고·색·글꼴', ['로고', '색', '글꼴', '인테리어 마감재·조명과 어울리는지'], '시안을 놓고 고르는 손(투표 콘텐츠로)', 'g:-28', 0, ''],
+        ['인쇄 시안', '인쇄물 시안', ['간판·어닝', '메뉴판', '빵 이름표', '데우는 법 카드', '봉투·박스·컵홀더·스티커'], '', 'g:-21', 0, 'print'],
+        ['검수', '검수', ['[확인 요청] 보내기', '한 줄 소개와 말투가 모두 같은지', '오탈자'], '', 'g:-16', 0, ''],
+        ['발주', '발주·받기', ['첫 발주', '받아서 확인'], '택배 상자를 처음 뜯는 장면', 'g:-14', 0, ''],
+    ]},
+    { id: 'bake', name: '빵과 커피', steps: [
+        ['발효종', '발효종 키우기', ['배양 시작', '힘이 일정해질 때까지 기록'], '같은 병을 매일 같은 시간에(부피 변화)', 'g:-28', 1, ''],
+        ['거래처', '거래처', ['밀가루', '버터', '부재료', '원두', '주문 후 오는 날 확인', '대체 거래처'], '밀가루 포대가 들어오는 날, 원두 시음', 'g:-14', 1, ''],
+        ['시운전', '장비 시운전', ['오븐 온도 차이', '발효기 온·습도', '모든 빵 시험 굽기'], '오븐 반입, 첫 굽기, 실패한 빵', 'g:-10', 0, ''],
+        ['음료', '음료 세팅', ['빵과 어울리는 원두', '머신·그라인더·정수 필터', '추출 세팅', '음료 레시피'], '첫 에스프레소 추출, 빵과 같이 놓은 컷', 'g:-10', 0, ''],
+        ['메뉴·가격', '메뉴·가격', ['메뉴별 원가표', '판매가', '빵+음료 세트', '하루 손익분기 매출(숫자는 작업방 밖에 보관)'], '대표 빵 단면, 김 나는 모습', 'g:-10', 0, ''],
+        ['굽는 계획', '매일 굽는 계획', ['1차·2차 빵 나오는 시간', '요일·날씨별 반죽량', '남은 빵 쓰임(마감 할인·러스크·나눔·빵 음료)', '소모품 첫 발주'], '새벽 반죽, 반죽 접는 손, 마감 뒤 남은 빵이 가는 곳', 'g:-7', 0, ''],
+    ]},
+    { id: 'open', name: '오픈', steps: [
+        ['지도', '지도 등록', ['네이버 스마트플레이스', '카카오맵', '키워드·메뉴 사진·영업시간·주차', '소개글', '인스타에 네이버 지도 링크'], '', 'g:-7', 0, 'place'],
+        ['표시물', '매장 표시물', ['원산지 표시판', '알레르기 표시(밀·우유·계란·견과류·대두)', '영수증 리뷰·팔로우 안내물', '영수증 문구 시험'], '', 'g:-5', 0, 'receipt'],
+        ['사람·운영', '사람·운영', ['채용·근로계약서·4대보험(채용할 때)', '새벽 제빵조·홀 마감조 근무표', '오픈·마감·제빵·응대 매뉴얼(한 장)', '오픈 전 교육', '나쁜 리뷰·항의 응대 기준'], '', 'g:-5', 0, ''],
+        ['매대', '매대 진열', ['대표 빵을 앞에', '많이 남는 품목', '작은 빵', '빵 이름표·데우는 법 카드 놓기'], '빈 매대가 채워지는 타임랩스', 'g:-3', 0, ''],
+        ['가오픈', '가오픈', ['공사 기간 팔로워 초대', '공사 전체 타임랩스 한 편 올리고 맨 위 고정', '리허설: 동선 · 빵 나오는 양 · 결제 속도'], '문을 여는 첫 순간', 'g:0', 0, 'invite'],
+        ['2주 차', '2주 차 점검', ['조회·저장 수', '손님이 알고 온 경로(인스타 · 네이버 · 지나가다)', '리뷰', '체험단 할지 정하기(한다면 평일 하루 2~3팀, 대표 빵+음료 지정, 협찬 문구)'], '', 'g:14', 0, ''],
+    ]},
+];
+
+// 쓰는 법: {동네}·{가게}·{가오픈}은 정보로 바뀐다
+const HOWTO = {
+    bio: { lines: ['동네 이름, 무엇을 파는지, 언제 여는지를 넣어요', '남는 자리에 가게를 한 줄로 소개해요', '공사 과정을 올린다고 적어요'], ex: '{동네} 발효종 베이커리 · {가오픈} 문 열어요\n공사부터 첫 빵까지 기록하고 있어요' },
+    poster: { lines: ['지나가는 사람이 3초 안에 읽을 만큼만 써요', '무엇이 생기는지, 언제 여는지, QR 세 가지면 충분해요', '글씨는 크게, 문장은 짧게'], ex: '이 자리에 발효종 빵집이 생겨요\n{가오픈} 문 엽니다\n공사하는 모습은 인스타에 올려요(QR)' },
+    karrot: { lines: ['동네 이름 + 품목 조합이 기본이에요', '3~5개면 충분해요'], ex: '{동네} 발효빵 · {동네} 베이커리 · {동네} 빵집 · {동네} 카페' },
+    print: { lines: ['빵 이름표: 이름, 맛 한 줄, 알레르기 원재료', '데우는 법 카드: 오븐·에어프라이어 온도와 시간', '모든 인쇄물에 같은 한 줄 소개와 말투를 써요'], ex: '캄파뉴\n겉은 바삭하고 속은 촉촉해요\n원재료: 밀' },
+    place: { lines: ['가게 이야기를 한두 문장으로 먼저', '대표 빵과 짝 음료를 적어요', '주차와 영업시간은 빠뜨리지 않아요'], ex: '{가게}는 {동네}에서 발효종으로 빵을 굽는 가게예요.\n대표 빵과 어울리는 커피를 같이 내요' },
+    receipt: { lines: ['부탁은 한 줄로 짧게', '혜택을 걸면 조건을 분명하게 적어요', '리뷰와 팔로우 중 하나만 부탁해도 돼요'], ex: '오늘 빵 어떠셨어요? 한 줄 리뷰가 큰 힘이 돼요' },
+    invite: { lines: ['공사 기간에 댓글·투표로 이야기 나눈 분들께 먼저 알려요', '날짜와 시간을 분명하게', '혜택이 있으면 조건을 같이 적어요'], ex: '공사 내내 지켜봐 주셔서 고마워요\n{가오픈} 가오픈에 먼저 초대할게요' },
+};
+const AVOID = '「역대급」, 「무조건」 같은 과장이나 누군가를 탓하는 말은 빼요.';
+
+// 전략: [id, 묶음, 시기, 짧은 이름, 카드 제목(질문), 정하면 좋은 점, 무엇을 적나, 예시]
+const DECISIONS = [
+    ['tone', '브랜딩', 0, '말투', '우리 가게는 어떤 말투로 말할까요?', '포스터, 소개글, 자막 말투가 같아져요', '자주 쓸 말 5개와 쓰지 않을 말 5개를 적어요', '쓸 말: 구워요, 기다려요, 동네, 오늘 나온 빵\n안 쓸 말: 역대급, 무조건, 대박'],
+    ['keyword', '마케팅', 0, '동네 검색어', '동네 사람들은 빵집을 어떤 말로 찾을까요?', '당근·네이버 검색에 잘 걸려요', '동네 이름에 품목을 붙인 검색어 3~5개를 적어요', '{동네} 빵집, {동네} 발효빵, {동네} 베이커리, {동네} 카페'],
+    ['reveal', '빌드 인 퍼블릭', 0, '올릴 장면', '어떤 장면부터 올릴까요?', '매주 찍을 장면이 정해져요', '프랜차이즈 정리부터 지금까지 있었던 장면을 배울 거리·공감할 거리·웃을 거리로 나눠 적어요', '배울 거리: 폐업 신고는 이런 순서로 했어요\n공감할 거리: 옛 간판을 내리던 날\n웃을 거리: 첫 반죽이 하나도 안 부푼 날'],
+    ['hook', '빌드 인 퍼블릭', 0, '영상 첫 3초', '영상 첫 3초에 무엇을 보여 줄까요?', '넘기지 않고 끝까지 보는 사람이 늘어요', '첫 화면에 쓸 장면이나 질문 2~3가지, 자막 위치와 글꼴을 적어요', '벽이 무너지는 장면 + 「여기에 빵집이 생겨요」\n「왜 빵 하나에 하루를 기다릴까요?」'],
+    ['name', '브랜딩', 1, '가게 이름', '가게 이름을 무엇으로 할까요?', '간판, 계정 아이디, 인쇄물이 이 이름으로 나가요', '후보 1~3개와 고른 이유를 적어요', '밀과 시간: 부르기 쉽고, 기다려서 굽는다는 뜻'],
+    ['diff', '브랜딩', 1, '차별점', '근처 빵집 말고 우리 가게에 올 이유는 무엇일까요?', '소개글과 콘텐츠 주제가 이 한두 가지에서 나와요', '근처 가게와 다른 점 1~2개를 손님이 쓰는 말로 적어요', '아침에 두 번, 갓 구운 빵이 나와요\n빵에 맞춰 고른 커피가 있어요'],
+    ['intro', '브랜딩', 1, '소개 세 문장', '우리 가게를 세 문장으로 소개하면?', '인스타·네이버 소개글과 포스터에 그대로 써요', '① 왜 바꿨나 ② 어떻게 만드나 ③ 손님이 얻는 것, 한 문장씩 적어요', '오래 하던 프랜차이즈를 정리하고 직접 굽기로 했어요.\n발효종으로 하루를 기다려 구워요.\n먹고 나서 속이 편한 빵과 어울리는 커피가 있어요.'],
+    ['target', '마케팅', 1, '주 손님', '가장 자주 올 손님은 누구일까요?', '어느 시간에 무엇을 올릴지 정해져요', '나이, 오는 시간, 사 가는 것을 적어요', '아이를 등원시키고 9시쯤 들르는 30~40대, 식빵과 라테'],
+    ['channel', '마케팅', 1, '채널별 용도', '인스타, 쇼츠, 당근, 네이버는 각각 어디에 쓸까요?', '같은 영상을 어디에 어떻게 올릴지 헷갈리지 않아요', '채널마다 한 줄씩 적어요', '인스타: 공사와 빵 이야기\n쇼츠: 타임랩스\n당근: 동네 소식\n네이버: 오픈 뒤 길 찾기와 리뷰'],
+    ['mix', '빌드 인 퍼블릭', 1, '올리는 횟수', '일주일에 몇 번, 무엇을 올릴까요?', '콘텐츠 화면에서 몇 개 더 올리면 되는지 보여요', '콘텐츠 4가지마다 일주일에 몇 번 올릴지 적어요', '공사 타임랩스 1번, 빵·커피 이야기 1번, 준비하며 생긴 일과 투표는 생길 때마다'],
+    ['phase', '빌드 인 퍼블릭', 1, '시기별 주제', '공사 중에는 무엇을, 장비가 들어온 뒤에는 무엇을 올릴까요?', '시기마다 찍을 장면을 바로 고를 수 있어요', '공사 중과 장비가 들어온 뒤로 나눠 주제를 적어요', '공사 중: 철거, 자재 고르기, 발효종 키우기\n장비 들어온 뒤: 첫 반죽, 오븐 온도 잡기, 커피 맛 맞추기'],
+    ['vote', '빌드 인 퍼블릭', 1, '손님 투표', '손님에게 투표로 물어볼 것은 무엇일까요?', '손님이 같이 만든 가게라고 느끼고 오픈 날 찾아와요', '투표로 정할 것 3~5개를 적어요', '조명 색, 포장 디자인, 첫 메뉴 이름, 남은 빵으로 만든 음료 이름'],
+    ['logo', '브랜딩', 2, '로고·색·글꼴', '로고, 색, 글꼴은 어떤 느낌으로 할까요?', '간판, 포장, 메뉴판이 한 가게처럼 보여요', '느낌을 나타내는 말 3개와 참고 사진 링크를 적어요', '따뜻한, 담백한, 손으로 쓴 듯한\n밀색과 짙은 갈색'],
+    ['words', '브랜딩', 2, '용어 풀이', '어려운 빵 용어를 쉬운 말로 어떻게 풀까요?', '빵 이름표와 설명 영상에 바로 써요', '자주 쓰는 빵 용어마다 쉬운 말 한 줄을 적어요', '발효종: 오래 키운 천연 효모\n저온 숙성: 차갑게 하룻밤 재운 반죽'],
+    ['sig', '브랜딩', 2, '대표 빵과 음료', '대표 빵과 같이 권할 음료는 무엇일까요?', '메뉴판 맨 위, 매대 앞자리, 체험단 메뉴가 정해져요', '빵 하나와 음료 하나, 고른 이유를 적어요', '캄파뉴와 고소한 라테: 빵의 신맛을 우유가 부드럽게 받아 줘요'],
+    ['money', '마케팅', 2, '돈 쓸 곳', '돈을 쓸 곳과 아낄 곳은 어디일까요?', '인쇄나 광고를 할지 매번 고민하지 않아요', '쓸 곳과 아낄 곳을 2~3개씩 적어요. 금액은 여기 적지 않아요', '쓸 곳: 공사장 포스터, 빵 이름표\n아낄 곳: 오픈 전 유료 광고, 체험단'],
+    ['invite', '마케팅', 3, '가오픈 초대', '지켜봐 준 사람들을 가오픈에 어떻게 초대할까요?', '가오픈 날 첫 손님이 생겨요', '누구를, 언제, 어떤 혜택으로 초대할지 적어요', '팔로워를 가오픈 날 먼저 초대, 첫 방문 때 작은 빵 하나'],
+    ['trial', '마케팅', 3, '체험단 기준', '체험단은 언제 할까요?', '오픈 2주 차에 할지 말지 바로 판단해요', '어떤 숫자가 모자라면 할지, 한다면 몇 팀을 어떻게 할지 적어요', '2주 동안 리뷰가 10개가 안 되면, 평일 하루 2~3팀만'],
+    ['metric', '빌드 인 퍼블릭', 3, '반응 보는 법', '올린 콘텐츠가 잘됐는지 무엇을 보고 알까요?', '2주마다 같은 기준으로 볼 수 있어요', '볼 숫자나 반응 2~3가지를 적어요', '저장 수, 「언제 열어요?」 같은 댓글, 손님이 어디서 알고 왔는지'],
+];
+const PHASES = ['지금 바로', '이름 정하기 전', '인쇄 전', '가오픈 전'];
+const DEC_STAGES = ['답변', '후보', '확정'];
+
+// 질문: [묶음, 질문, 쓰이는 정할 거리, 예시 답]
+const QUESTIONS = [
+    ['왜 바꾸나', '프랜차이즈를 접고 직접 빵을 굽기로 한 이유는 무엇인가요? 마음먹은 날이나 장면이 있으면 같이 적어 주세요.', 'intro', '손님 얼굴을 보며 내가 구운 빵을 팔고 싶었어요. 냉동 반죽을 굽던 어느 아침에 마음먹었어요.'],
+    ['만드는 법', '발효종으로 굽기로 한 이유는 무엇인가요? 이스트로 만든 빵과 비교해 가장 자신 있는 차이 하나를 꼽아 주세요.', 'diff', '먹고 나서 속이 편하다는 말을 듣고 싶어서요. 하루 지나도 덜 딱딱해요.'],
+    ['만드는 법', '시간이나 돈이 더 들어도 지킬 원칙 하나는 무엇인가요? 재료, 발효 시간, 하루 굽는 횟수처럼 구체적으로 적어 주세요.', 'intro', '반죽은 하루 이상 숙성하고, 그날 구운 빵만 팔아요.'],
+    ['만드는 법', '좋은 커피는 어떤 맛이라고 생각하나요? 원두나 추출에서 정해 둔 기준이 있으면 적어 주세요.', 'sig', '빵 맛을 덮지 않는 고소한 커피. 볶은 지 2주 안 된 원두만 써요.'],
+    ['손님이 얻는 것', '우리 빵을 사 간 손님이 가족에게 뭐라고 말하면 좋겠어요? 손님 말투 그대로 적어 주세요.', 'intro', '「여기 빵은 먹고 나서 속이 편하더라.」'],
+    ['손님이 얻는 것', '손님이 문을 열고 들어오면 처음에 무엇을 보고, 맡고, 듣게 하고 싶나요?', 'logo', '빵 굽는 냄새, 오븐 문 여는 소리, 갓 나온 빵이 매대에 놓이는 모습'],
+    ['주 손님', '가장 자주 왔으면 하는 손님은 누구인가요? 나이, 오는 시간, 같이 오는 사람, 사 가는 것을 적어 주세요.', 'target', '30대 직장인, 아침 8시에 혼자, 샌드위치와 아메리카노'],
+    ['주 손님', '지금 가게 앞을 지나는 사람은 주로 누구인가요? 아침, 점심, 저녁에 어떻게 달라지나요?', 'target', '아침엔 출근하는 사람, 오후엔 아이와 같이 하교하는 부모'],
+    ['다른 점', '걸어서 10분 안에 빵이나 커피를 살 수 있는 곳을 적어 주세요. 손님이 그곳 대신 우리 가게에 올 이유는 무엇인가요?', 'diff', '길 건너 프랜차이즈 빵집, 골목 카페 두 곳. 우리는 아침에 두 번 굽고 빵에 맞춘 커피가 있어요.'],
+    ['다른 점', '손님이 우리 가게를 「○○ 빵집」이라고 부른다면 빈칸에 무엇이 들어가면 좋겠어요?', 'diff', '「캄파뉴 맛있는 빵집」, 「아침 7시에 여는 빵집」'],
+    ['다른 점', '그날 남은 빵은 어디로 가면 좋겠어요?', 'diff', '급식카드를 가진 동네 아이들이 가져가게 하기, 남은 빵으로 크바스 같은 빵 음료를 만들어 특별 메뉴로'],
+    ['대표 빵', '손님이 가게 이름보다 먼저 기억했으면 하는 빵 하나와 같이 낼 음료는 무엇인가요? 그 둘을 고른 이유도 적어 주세요.', 'sig', '캄파뉴와 라테. 빵의 신맛을 우유가 부드럽게 받아 줘요.'],
+    ['말투', '우리 가게가 사람이라면 어떤 사람일까요? 말투, 옷차림, 손님을 맞는 모습을 적어 주세요.', 'tone', '말수는 적지만 물어보면 친절하게 알려 주는 동네 단골집 사장님. 앞치마에 밀가루가 묻어 있어요.'],
+    ['말투', '다른 가게 홍보에서 보기 싫었던 말이나 모습이 있나요? 우리는 하지 않을 것을 적어 주세요.', 'tone', '「역대급」 같은 과장, 다른 가게와 비교해 깎아내리는 말'],
+    ['어려운 말', '손님이 「발효종이 뭐예요?」라고 물으면 30초 안에 어떻게 설명하실 건가요? 르방, 저온 숙성 같은 말도 같은 식으로 적어 주세요.', 'words', '밀가루와 물로 며칠을 키운 천연 효모예요. 천천히 부풀어서 속이 편하고 오래 촉촉해요.'],
+    ['이름', '가게 이름 후보마다 담고 싶은 뜻과, 손님이 들었을 때 떠올렸으면 하는 장면을 적어 주세요.', 'name', '밀과 시간: 기다려서 굽는 빵. 갓 나온 빵을 기다리는 아침 줄'],
+    ['로고·색', '마음에 드는 가게 두세 곳과 그곳의 좋은 점(간판, 색, 포장, 조명)을 적어 주세요. 빵집이 아니어도 돼요.', 'logo', 'OO카페: 나무 간판과 노란 조명\nOO베이커리: 갈색 종이 포장'],
+    ['로고·색', '이미 정한 인테리어 자재나 색이 있나요? 우리 가게를 색 두 가지로 말한다면 무엇인가요?', 'logo', '바닥은 밝은 나무, 벽은 흰색. 색 두 가지로는 밀색과 짙은 갈색'],
+    ['올릴 장면', '프랜차이즈를 정리하면서 겪은 일 중 다른 사장님이 보면 「나도 그랬는데」 할 만한 장면은 무엇인가요?', 'reveal', '본사 장비를 반납하던 날, 폐업 신고서를 처음 써 본 날'],
+];
+
+const INFO = [
+    ['names', '가게 이름 후보', '1~3개, 한 줄에 하나씩', 'area'],
+    ['dong', '동네 이름', '예) 망원동. 키워드와 쓰는 법 예시에 들어가요', 'text'],
+    ['address', '매장 주소', '', 'text'],
+    ['consStart', '공사 시작', '', 'date'],
+    ['consEnd', '공사 끝나는 날', '', 'date'],
+    ['equip', '장비 들어오는 날', '', 'date'],
+    ['preopen', '가오픈', '할 일 기한이 이 날짜를 기준으로 계산돼요', 'date'],
+    ['open', '정식 오픈', '', 'date'],
+    ['hours', '예정 영업시간', '', 'text'],
+    ['parking', '주차', '예) 건물 뒤 2대', 'text'],
+    ['breads', '대표 빵 후보', '3~5개', 'area'],
+    ['drinks', '같이 낼 음료 후보', '', 'area'],
+    ['refs', '참고할 가게 계정 2~3곳', '인스타 주소를 붙여 넣어요', 'area'],
+    ['interior', '인테리어 시안·자재 톤', '사진은 자료 폴더에, 여기엔 한 줄', 'area'],
+    ['drive', '구글 드라이브 폴더 주소', '영상·사진 원본을 두는 곳. 맨 위 「자료」 버튼이 이 주소로 열려요', 'url'],
+];
+const TRACKS = ['공사 타임랩스', '발효종·빵·커피 이야기', '준비하며 생긴 일', '손님 투표'];
+const COLORS = ['#8A5A2B', '#4A6FA5', '#3F7652', '#8C5383', '#B0702A', '#5B6470'];
+
+// ─────────── 저장 ───────────
+// 이 기기에 사본을 두고, 아래 「함께 쓰기」가 서버와 맞춘다
+const KEY = 'openroom-v1';
+const blank = () => ({ people: [],
+    info: {}, infoBy: {}, approx: false, steps: {}, comments: {}, custom: { flows: [], steps: {}, subs: {}, extras: [] },
+    shots: [], weekQ: {}, dec: {}, answers: {}, log: [], seen: {} });
+let S;
+try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = blank(); }
+// ─────────── 함께 쓰기(Supabase) ───────────
+// 값 하나(칸·답·후보 하나)를 한 줄로 저장해, 여럿이 동시에 고쳐도 남의 것을 덮지 않는다.
+// 지우기는 deleted 표시만 하고, 고칠 때마다 옛 값이 items_history에 남는다(서버 트리거).
+const DB = 'https://zupkdqgceafkmqbuzmdw.supabase.co/rest/v1/items';
+const DB_H = { apikey: 'sb_publishable_rYlX8t8rsUNvu47JFB8U9Q_OFwmOQTF', 'Content-Type': 'application/json' };
+const SYNC_KEY = KEY + '-sync';
+const NEWEST_FIRST = ['log', 'shots'];
+// 서버(jsonb)가 객체 키 순서를 바꿔 돌려주므로, 비교는 키를 정렬한 문자열로 한다
+const cj = (v) => JSON.stringify(v, (k, x) => x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.entries(x).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0)) : x);
+const ekey = (e) => '#' + (e.id || `${e.at}${e.by || ''}`);
+const isEntArr = (a) => a.every(e => e && typeof e === 'object' && !Array.isArray(e) && (e.id || e.at));
+const A_MARK = '{"$a":1}', O_MARK = '{"$o":1}';
+function flat(v, path = [], out = {}) {
+    if (v === undefined) return out;
+    const k = JSON.stringify(path);
+    if (Array.isArray(v) && isEntArr(v)) {
+        if (path.length) out[k] = A_MARK;
+        for (const e of v) out[JSON.stringify([...path, ekey(e)])] = cj(e);
+    } else if (v && typeof v === 'object' && !Array.isArray(v)) {
+        if (path.length) out[k] = O_MARK;
+        for (const [key, x] of Object.entries(v)) flat(x, [...path, key], out);
+    } else out[k] = cj(v);
+    return out;
+}
+function applyRow(path, val, del) {
+    let o = S;
+    for (let i = 0; i < path.length - 1; i++) {
+        if (Array.isArray(o)) return; // 배열 원소 속은 따로 저장하지 않는다
+        const seg = path[i];
+        if (!o[seg] || typeof o[seg] !== 'object') { if (del) return; o[seg] = path[i + 1].startsWith('#') ? [] : {}; }
+        o = o[seg];
+    }
+    const seg = path[path.length - 1];
+    if (Array.isArray(o)) {
+        const i = o.findIndex(e => ekey(e) === seg);
+        if (del) { if (i >= 0) o.splice(i, 1); return; }
+        if (i >= 0) o[i] = val; else o.push(val);
+        const sk = (e) => e.at ?? e.id ?? '';
+        o.sort((a, b) => sk(a) < sk(b) ? -1 : sk(a) > sk(b) ? 1 : 0);
+        if (path.length === 2 && NEWEST_FIRST.includes(path[0])) o.reverse();
+    } else if (del) delete o[seg];
+    else if (cj(val) === A_MARK) { if (!Array.isArray(o[seg])) o[seg] = []; }
+    else if (cj(val) === O_MARK) { if (!o[seg] || typeof o[seg] !== 'object' || Array.isArray(o[seg])) o[seg] = {}; }
+    else o[seg] = val;
+}
+
+let sync = JSON.parse(localStorage.getItem(SYNC_KEY) || 'null');
+// 서버와 맞춘 기록이 없는 기기는 이 기기에만 있던 옛 내용을 올리지 않고 서버 것부터 받는다
+if (!sync) { S = blank(); sync = { synced: {}, lastAt: '1970-01-01T00:00:00Z' }; }
+const saveSync = () => localStorage.setItem(SYNC_KEY, JSON.stringify(sync));
+let netOk = true, pushing = false, again = false, pendingRender = false;
+function setNet(ok) {
+    if (ok === netOk) return;
+    netOk = ok;
+    toast(ok ? '다시 연결됐어요. 적은 내용을 올렸어요' : '인터넷이 끊겨 이 기기에만 적어 뒀어요. 연결되면 자동으로 올라가요');
+}
+async function push() {
+    if (pushing) { again = true; return; }
+    const cur = flat(S), rows = [];
+    for (const [k, s] of Object.entries(cur)) if (sync.synced[k] !== s) rows.push({ k, v: JSON.parse(s), deleted: false, who: P.me });
+    for (const k of Object.keys(sync.synced)) if (!(k in cur)) rows.push({ k, v: JSON.parse(sync.synced[k]), deleted: true, who: P.me });
+    if (!rows.length) return;
+    pushing = true;
+    try {
+        const r = await fetch(DB, { method: 'POST', headers: { ...DB_H, Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify(rows), signal: AbortSignal.timeout(8000) });
+        if (!r.ok) throw new Error('push ' + r.status);
+        for (const x of rows) x.deleted ? delete sync.synced[x.k] : (sync.synced[x.k] = cur[x.k]);
+        saveSync(); setNet(true);
+    } catch (e) { setNet(false); }
+    pushing = false;
+    if (again) { again = false; push(); }
+}
+async function pull() {
+    // 동시에 끝난 저장을 놓치지 않게 5초 겹쳐서 받는다(같은 값은 건너뜀)
+    const since = new Date(new Date(sync.lastAt).getTime() - 5000).toISOString();
+    const r = await fetch(`${DB}?select=k,v,deleted,updated_at&updated_at=gte.${encodeURIComponent(since)}&order=updated_at.asc&limit=10000`, { headers: DB_H, signal: AbortSignal.timeout(8000) });
+    if (!r.ok) throw new Error('pull ' + r.status);
+    const rows = await r.json();
+    let changed = false;
+    rows.sort((a, b) => a.k.length - b.k.length); // 칸(상자)을 먼저 만들고 안의 값을 넣는다
+    for (const row of rows) {
+        if (row.updated_at > sync.lastAt) sync.lastAt = row.updated_at;
+        const s = row.deleted ? undefined : cj(row.v);
+        if (sync.synced[row.k] === s) continue;
+        applyRow(JSON.parse(row.k), row.v, row.deleted);
+        if (row.deleted) delete sync.synced[row.k]; else sync.synced[row.k] = s;
+        changed = true;
+    }
+    saveSync();
+    if (changed) { localStorage.setItem(KEY, JSON.stringify(S)); remoteRender(); }
+    return changed;
+}
+// 남이 고친 내용이 들어와도 지금 글을 쓰는 칸은 지우지 않게, 쓰기를 마친 뒤에 화면을 다시 그린다
+const typing = () => document.activeElement?.matches('input:not([type=checkbox]):not([type=radio]):not([type=button]), textarea');
+function remoteRender() { if (typing()) { pendingRender = true; return; } render(); }
+document.addEventListener('focusout', () => setTimeout(() => { if (pendingRender && !typing()) { pendingRender = false; render(); } }, 0));
+async function tick() {
+    try { await pull(); setNet(true); } catch (e) { setNet(false); }
+    await push();
+}
+setInterval(() => { if (!document.hidden) tick(); }, 5000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
+const save = () => { localStorage.setItem(KEY, JSON.stringify(S)); push(); };
+const PREF_KEY = KEY + '-device';
+const P = Object.assign({ me: null, onboarded: false, hidden: {}, mode: 'flow', open: {}, lastSeen: 0 }, JSON.parse(localStorage.getItem(PREF_KEY) || '{}'));
+const savePref = () => localStorage.setItem(PREF_KEY, JSON.stringify(P));
+const lastSeenAtLoad = P.lastSeen;
+
+// ─────────── 도우미 ───────────
+const $ = (s) => document.querySelector(s);
+function h(tag, attrs, ...kids) {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+        if (v === false || v == null) continue;
+        if (k === 'class') n.className = v;
+        else if (k === 'text') n.textContent = v;
+        else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
+        else n.setAttribute(k, v === true ? '' : v);
+    }
+    for (const c of kids.flat()) if (c != null && c !== false) n.append(c);
+    return n;
+}
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const person = (id) => S.people.find(p => p.id === id) || { id, name: '누군가', color: '#999' };
+const av = (id) => { const p = person(id); return h('span', { class: 'av', style: `background:${p.color}`, 'aria-hidden': 'true' }, p.name.slice(0, 1)); };
+const DAY = 864e5;
+const today = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+const pd = (s) => { if (!s) return null; const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const md = (d) => `${d.getMonth() + 1}월 ${d.getDate()}일`;
+const ago = (t) => { const s = (Date.now() - t) / 1000; if (s < 60) return '방금'; if (s < 3600) return `${Math.floor(s / 60)}분 전`; if (s < 86400) return `${Math.floor(s / 3600)}시간 전`; return `${Math.floor(s / 86400)}일 전`; };
+const isNew = (t) => t > lastSeenAtLoad && lastSeenAtLoad > 0;
+const fill = (t) => t.replaceAll('{동네}', S.info.dong || 'OO동').replaceAll('{가게}', storeName(true)).replaceAll('{가오픈}', S.info.preopen ? md(pd(S.info.preopen)) : 'OO월 OO일');
+const storeName = (short) => { const n = (S.info.names || '').split(/\n|,/).map(s => s.trim()).filter(Boolean); return n[0] || (short ? '우리 가게' : '오픈 준비 작업방'); };
+const weekStart = (d = today()) => new Date(d.getTime() - ((d.getDay() + 6) % 7) * DAY);
+const weekId = (d) => ymd(weekStart(d));
+function log(text, ref) { S.log.unshift({ by: P.me, text, at: Date.now(), ref }); S.log = S.log.slice(0, 200); }
+function commit(text, ref) { if (text) log(text, ref); save(); render(); }
+const mine = (by) => by === P.me;
+
+// 흐름·단계 펼치기(틀 + 대표님이 더한 것)
+function allFlows() {
+    const base = FLOWS.map(f => ({ id: f.id, name: f.name, by: null, steps: f.steps.map((s, i) => ({ id: `${f.id}-${i}`, short: s[0], title: s[1], subs: s[2].map((t, j) => ({ id: `${f.id}-${i}-${j}`, text: t })), shot: s[3], due: s[4], long: !!s[5], how: s[6], by: null })) }));
+    const custom = S.custom.flows.map(f => ({ id: f.id, name: f.name, by: f.by, steps: [] }));
+    const flows = [...base, ...custom];
+    for (const f of flows) {
+        for (const st of (S.custom.steps[f.id] || [])) f.steps.push({ id: st.id, short: st.title.slice(0, 6), title: st.title, subs: [], shot: '', due: st.due ? 'd:' + st.due : '', long: false, how: '', by: st.by });
+        for (const st of f.steps) for (const sb of (S.custom.subs[st.id] || [])) st.subs.push({ id: sb.id, text: sb.text, by: sb.by });
+    }
+    return flows;
+}
+const ss = (id) => S.steps[id] || {};
+const status = (st) => ss(st.id).status || 'todo';
+const finished = (st) => ['done', 'na'].includes(status(st));
+
+function dueOf(st) {
+    const o = ss(st.id);
+    let date = null, text = '';
+    const kind = o.date ? 'd' : (st.due || '').split(':')[0];
+    if (o.date) date = pd(o.date);
+    else if (kind === 'now') text = '바로';
+    else if (kind === 'g') { const b = pd(S.info.preopen), n = +st.due.split(':')[1]; if (b) date = new Date(b.getTime() + n * DAY); else text = n === 0 ? '가오픈 날' : n < 0 ? `가오픈 ${-n}일 전` : `가오픈 ${n}일 뒤`; }
+    else if (kind === 'c') { const b = pd(S.info.consEnd), n = +st.due.split(':')[1]; if (b) date = new Date(b.getTime() + n * DAY); else text = n === 0 ? '공사 끝나는 날' : `공사 끝 ${-n}일 전`; }
+    else if (kind === 'd') date = pd(st.due.slice(2));
+    let cls = '', label = text || '날짜 정하기';
+    if (date) {
+        const left = Math.round((date - today()) / DAY);
+        label = `${md(date)}까지 · ${left < 0 ? `${-left}일 지남` : left === 0 ? '오늘' : `${left}일 남음`}${S.approx && !o.date ? ' (대략)' : ''}`;
+        cls = left < 0 ? 'late' : left <= 7 ? 'soon' : '';
+    }
+    // 정렬: 기한 지남 → 7일 안 → 오래 걸림 → 바로 → 날짜순
+    let rank = 5, t = date ? date.getTime() : Infinity;
+    if (cls === 'late') rank = 0; else if (cls === 'soon') rank = 1; else if (st.long) rank = 2; else if (kind === 'now') rank = 3; else if (date) rank = 4;
+    return { date, label, cls, rank, t };
+}
+const curStep = (f) => f.steps.find(st => !finished(st));
+function flowRank(f) { const c = curStep(f); if (!c) return [9, Infinity]; const d = dueOf(c); return [d.rank, d.t]; }
+const sortedFlows = () => allFlows().sort((a, b) => { const x = flowRank(a), y = flowRank(b); return x[0] - y[0] || x[1] - y[1]; });
+
+// ─────────── 알림 ───────────
+let tTimer, undoFn;
+function toast(text, undo) { $('#toastText').textContent = text; undoFn = undo; $('#toastUndo').hidden = !undo; $('#toast').classList.add('on'); clearTimeout(tTimer); tTimer = setTimeout(() => $('#toast').classList.remove('on'), 4500); }
+$('#toastUndo').onclick = () => { if (undoFn) undoFn(); $('#toast').classList.remove('on'); };
+
+// ─────────── 머리 ───────────
+function renderHead() {
+    $('#storeName').textContent = storeName();
+    const meta = $('#meta'); meta.replaceChildren();
+    const pre = pd(S.info.preopen);
+    if (pre) { const l = Math.round((pre - today()) / DAY); meta.append(h('span', {}, l > 0 ? '가오픈까지 ' : '가오픈 ', h('b', { text: l > 0 ? `${l}일${S.approx ? '(대략)' : ''}` : l === 0 ? '오늘' : `${-l}일째` }))); }
+    else meta.append(h('button', { type: 'button', text: '가오픈 날짜 넣기', onclick: () => go('info', 'f-preopen') }));
+    const cs = pd(S.info.consStart), ce = pd(S.info.consEnd);
+    if (cs && today() >= cs && (!ce || today() <= ce)) meta.append(h('span', { text: `공사 ${Math.floor((today() - cs) / DAY / 7) + 1}주차` }));
+    const steps = allFlows().flatMap(f => f.steps), done = steps.filter(finished).length;
+    meta.append(h('span', { text: `${steps.length}단계 중 ${done}단계 완료` }));
+    $('#bar').style.width = `${Math.round(done / steps.length * 100)}%`;
+    $('#folderBtn').onclick = () => S.info.drive ? window.open(S.info.drive, '_blank', 'noopener') : go('info', 'f-drive');
+}
+
+// ─────────── 할 일 ───────────
+function renderNow() {
+    const v = $('#view-now'); v.replaceChildren();
+    const flows = sortedFlows();
+    v.append(h('div', { class: 'seg', role: 'group', 'aria-label': '보기' }, [['flow', '단계별'], ['board', '상태별'], ['feed', '소식']].map(([k, n]) =>
+        h('button', { type: 'button', 'aria-pressed': P.mode === k ? 'true' : 'false', text: n, onclick: () => { P.mode = k; savePref(); render(); } }))));
+    if (P.mode === 'board') return renderBoard(v, flows);
+    if (P.mode === 'feed') return renderFeed(v);
+
+    // 전략·질문·새 소식 요약
+    const strip = h('div', { class: 'strip' });
+    const openDec = DECISIONS.filter(d => decUnlocked(d) && decStage(d[0]) < 2);
+    const unanswered = QUESTIONS.filter((q, i) => !(S.answers[i] || []).length).length;
+    const newCount = S.log.filter(l => isNew(l.at) && l.by !== P.me).length;
+    if (!P.hidden.week) strip.append(h('button', { type: 'button', onclick: () => go('content') }, h('b', { class: 'num', text: `${S.shots.filter(x => x.week === weekId() && x.stage === 'posted').length}/3` }), h('span', { text: '업로드' })));
+    if (!P.hidden.decide) strip.append(h('button', { type: 'button', onclick: () => go('decide') }, h('b', { class: 'num', text: openDec.length }), h('span', { text: '전략' })));
+    if (!P.hidden.ask) strip.append(h('button', { type: 'button', onclick: () => go('info', 'questions') }, h('b', { class: 'num', text: unanswered }), h('span', { text: '질문' })));
+    if (!P.hidden.news) strip.append(h('button', { type: 'button', onclick: () => { P.mode = 'feed'; savePref(); render(); } }, h('b', { class: 'num', text: newCount }), h('span', { text: '소식' })));
+
+    const left = h('div', { class: 'stack' });
+    let expanded = 0;
+    for (const f of flows) {
+        if (P.hidden['f-' + f.id]) continue;
+        const cur = curStep(f);
+        const auto = cur && expanded < 3 && P.open[f.id] !== false;
+        const open = P.open[f.id] === true || auto;
+        if (open) expanded++;
+        left.append(open ? flowCard(f) : h('button', { class: 'card collapsed', type: 'button', onclick: () => { P.open[f.id] = true; savePref(); render(); } },
+            h('b', { text: f.name }), cur ? h('span', { class: 'mini', 'aria-label': `${f.steps.filter(finished).length}/${f.steps.length}` }, f.steps.map(st => h('i', { class: finished(st) ? 'done' : '' }))) : h('span', { class: 'chip ok', text: '완료' })));
+    }
+    left.append(h('button', { class: 'btn line wide', type: 'button', text: '+ 목록 추가', onclick: addFlow }));
+    if (strip.children.length) v.append(strip);
+    v.append(h('div', { class: 'two' }, left, h('div', { class: 'stack' }, extrasCard())));
+}
+
+function stepper(f, cur) {
+    return h('div', { class: 'steps' }, f.steps.map(st => {
+        const s = status(st), o = ss(st.id);
+        const cls = st === cur ? 'cur' : s === 'done' ? 'done' + (o.bulk && !o.checked ? ' unchecked' : '') : s === 'na' ? 'na' : s === 'wait' ? 'wait' : s === 'review' ? 'review' : '';
+        return h('button', { type: 'button', class: cls, 'aria-label': `${st.title}, ${({ done: '완료', na: '해당 없음', wait: '대기', review: '확인 요청' })[s] || '남음'}`, onclick: () => openStep(f, st) }, st.short);
+    }));
+}
+
+function flowCard(f) {
+    const cur = curStep(f);
+    const card = h('section', { class: 'card flow' });
+    const dn = f.steps.filter(finished).length;
+    const review = f.steps.some(st => status(st) === 'review');
+    card.append(h('div', { class: 'row-between' }, h('h3', { text: f.name }),
+        h('div', { class: 'chips' }, review ? h('span', { class: 'chip wait', text: '확인 요청' }) : null, h('span', { class: 'muted num small', text: `${dn}/${f.steps.length}` }),
+            h('button', { type: 'button', class: 'link small', 'aria-label': `${f.name} 접기`, text: '접기', onclick: () => { P.open[f.id] = false; savePref(); render(); } }))));
+    card.append(stepper(f, cur));
+    if (!cur) { card.append(h('div', { class: 'statusbox ok', text: '다 끝냈어요. 점을 누르면 지난 단계를 볼 수 있어요.' })); return card; }
+    card.append(stepBody(f, cur, false));
+    return card;
+}
+
+// 단계 내용(카드 안과 아래 창에서 같이 씀)
+function stepBody(f, st, inSheet) {
+    const o = ss(st.id), d = dueOf(st), s = status(st);
+    const box = h('div', { class: inSheet ? '' : 'now' });
+    if (!inSheet) box.append(h('div', { class: 'label', text: '지금' }), h('div', { class: 'task', text: st.title }));
+    box.append(h('div', { class: 'due ' + (finished(st) ? '' : d.cls), text: finished(st) ? `${person(o.by).name} · ${ago(o.at)} ${s === 'na' ? '해당 없음으로 표시' : '완료'}` : d.label + (st.long ? ' · 오래 걸려요' : '') }));
+    if (s === 'wait') box.append(h('div', { class: 'statusbox', text: `대기: ${o.waitFor || '내용 없음'} (${person(o.by).name})` }));
+    if (s === 'review') box.append(h('div', { class: 'statusbox', text: `${person(o.by).name}님이 확인을 요청했어요${o.note ? `: ${o.note}` : ''}` }));
+    if (o.reviewed && !finished(st) && s !== 'review') box.append(o.reviewed === 'ok' ? h('div', { class: 'statusbox ok', text: '확인됨' }) : h('div', { class: 'statusbox', text: '수정 요청이 왔어요. 댓글을 봐 주세요' }));
+    if (o.bulk && !o.checked && s === 'done') box.append(h('div', { class: 'statusbox', text: '처음에 한꺼번에 체크한 단계예요. 세부 항목을 한 번 확인해 주세요.' }));
+    const subs = h('div', { class: 'subs' });
+    for (const sb of st.subs) {
+        const so = (o.subs || {})[sb.id];
+        const locked = so && so.done && !mine(so.by);
+        subs.append(h('button', { type: 'button', class: 'sub' + (so && so.done ? ' on' : ''), 'aria-pressed': so && so.done ? 'true' : 'false', disabled: locked, title: locked ? `${person(so.by).name}님이 체크했어요. 체크한 사람만 풀 수 있어요` : null, onclick: () => toggleSub(st, sb) },
+            h('span', { class: 'box' }), h('span', { class: 'txt' }, sb.text, so && so.done ? h('small', { text: `${person(so.by).name} · ${ago(so.at)}` }) : sb.by ? h('small', { text: `${person(sb.by).name}님이 추가` }) : null)));
+    }
+    box.append(subs);
+    box.append(h('button', { type: 'button', class: 'link small', text: '+ 항목 추가', onclick: () => addSub(st) }));
+    if (st.shot) box.append(h('div', { class: 'shot' }, h('span', { 'aria-hidden': 'true', text: '●' }), h('span', {}, h('b', { text: '촬영 ' }), st.shot)));
+    const n = (S.comments[st.id] || []).length;
+    const acts = h('div', { class: 'acts' });
+    if (st.how) acts.append(h('button', { class: 'btn', type: 'button', text: '쓰는 법', onclick: () => openHow(st) }));
+    acts.append(h('button', { class: 'btn', type: 'button', text: n ? `댓글 ${n}` : '댓글', onclick: () => openStep(f, st, true) }));
+    if (!finished(st)) {
+        if (s === 'todo') {
+            acts.append(h('button', { class: 'btn', type: 'button', text: '대기', onclick: () => setWait(st) }));
+            acts.append(h('button', { class: 'btn', type: 'button', text: '확인 요청', onclick: () => setReview(st) }));
+        } else if (s === 'review' && !mine(o.by)) {
+            acts.append(h('button', { class: 'btn', type: 'button', text: '수정 요청', onclick: () => answerReview(st, false) }));
+            acts.append(h('button', { class: 'btn ok', type: 'button', text: '확인', onclick: () => answerReview(st, true) }));
+        } else if (mine(o.by)) acts.append(h('button', { class: 'btn', type: 'button', text: s === 'wait' ? '대기 해제' : '요청 취소', onclick: () => setStatus(st, 'todo', s === 'wait' ? '대기를 해제했어요' : '확인 요청을 취소했어요') }));
+        acts.append(h('span', { class: 'spacer' }));
+        if (s !== 'review') acts.append(h('button', { class: 'btn main', type: 'button', text: '완료', onclick: () => finish(f, st) }));
+    } else if (mine(o.by)) acts.append(h('span', { class: 'spacer' }), h('button', { class: 'btn', type: 'button', text: '다시 열기', onclick: () => setStatus(st, 'todo', `「${st.title}」 다시 열었어요`) }));
+    if (o.bulk && !o.checked && s === 'done') acts.append(h('button', { class: 'btn ok', type: 'button', text: '세부 확인', onclick: () => { S.steps[st.id] = { ...o, checked: true }; commit(`「${st.title}」 세부 항목을 확인했어요`); } }));
+    box.append(acts);
+    return box;
+}
+
+function toggleSub(st, sb) {
+    const o = S.steps[st.id] = { ...ss(st.id) }; o.subs = { ...(o.subs || {}) };
+    const cur = o.subs[sb.id];
+    if (cur && cur.done) { if (!mine(cur.by)) return; delete o.subs[sb.id]; }
+    else o.subs[sb.id] = { done: true, by: P.me, at: Date.now() };
+    commit(cur && cur.done ? null : `「${sb.text}」 체크했어요`, st.id);
+}
+function setStatus(st, status, text) { S.steps[st.id] = { ...ss(st.id), status, by: P.me, at: Date.now() }; commit(text, st.id); }
+function setWait(st) {
+    ask('무엇을 기다리나요?', '예) 구청 답변, 시공사 일정', (t) => { S.steps[st.id] = { ...ss(st.id), status: 'wait', waitFor: t, by: P.me, at: Date.now() }; commit(`「${st.title}」 대기로 바꿨어요: ${t}`, st.id); });
+}
+function setReview(st) {
+    ask('무엇을 확인해 달라고 할까요?', '예) 포스터 시안 올렸어요. QR 위치 봐 주세요', (t) => { S.steps[st.id] = { ...ss(st.id), status: 'review', note: t, reviewed: undefined, by: P.me, at: Date.now() }; commit(`「${st.title}」 확인을 요청했어요`, st.id); }, true);
+}
+function answerReview(st, ok) {
+    const reqBy = ss(st.id).by;
+    const after = (t) => {
+        addComment(st.id, (ok ? '확인했어요' : '고쳐 주세요') + (t ? `: ${t}` : ''));
+        S.steps[st.id] = { ...ss(st.id), status: 'todo', by: reqBy, reviewed: ok ? 'ok' : 'fix', at: Date.now() };
+        commit(`「${st.title}」 ${ok ? '확인했어요' : '수정을 요청했어요'}`, st.id);
+    };
+    if (ok) after(''); else ask('무엇을 고치면 될까요?', '', after);
+}
+function finish(f, st) {
+    const prev = { ...ss(st.id) };
+    const left = st.subs.filter(sb => !((prev.subs || {})[sb.id] || {}).done).length;
+    const done = (shot) => {
+        S.steps[st.id] = { ...prev, status: 'done', reviewed: undefined, by: P.me, at: Date.now(), shot };
+        if (shot === 'yes') S.shots.unshift({ id: uid(), week: weekId(), text: st.shot, step: st.id, by: P.me, at: Date.now(), stage: 'shot' });
+        commit(`「${st.title}」 완료했어요`, st.id);
+        const next = curStep(allFlows().find(x => x.id === f.id));
+        toast(next ? `다음: ${next.title}` : `「${f.name}」 목록을 모두 끝냈어요`, () => { S.steps[st.id] = prev; if (shot === 'yes') S.shots.shift(); commit(`「${st.title}」 되돌렸어요`, st.id); });
+    };
+    const ask2 = () => st.shot ? openShotAsk(st, done) : done('');
+    if (left) confirmBox(`세부 항목이 ${left}개 남았어요. 그래도 끝낼까요?`, ask2); else ask2();
+}
+
+// ─────────── 기타 ───────────
+function extrasCard() {
+    if (P.hidden.extras) return null;
+    const c = h('section', { class: 'card' }, h('div', { class: 'row-between' }, h('h3', { text: '기타' }), h('button', { type: 'button', class: 'link', text: '+ 할 일', onclick: () => ask('무엇을 챙길까요?', '예) 중고 냉장고 팔기', (t) => { S.custom.extras.push({ id: uid(), text: t, by: P.me, at: Date.now() }); commit(`할 일 「${t}」 추가했어요`); }) })));
+    if (!S.custom.extras.length) c.append(h('p', { class: 'muted small', text: '순서 없이 챙길 일을 여기에 적어요.' }));
+    for (const x of S.custom.extras) {
+        c.append(h('div', { class: 'row-between' },
+            h('button', { type: 'button', class: 'sub' + (x.done ? ' on' : ''), disabled: x.done && !mine(x.doneBy), onclick: () => { if (x.done && !mine(x.doneBy)) return; x.done = !x.done; x.doneBy = P.me; commit(x.done ? `「${x.text}」 완료했어요` : null); } },
+                h('span', { class: 'box' }), h('span', { class: 'txt' }, x.text, h('small', { text: x.done ? `${person(x.doneBy).name} 완료` : `${person(x.by).name}님이 추가` }))),
+            mine(x.by) ? h('button', { type: 'button', class: 'link small', text: '지우기', onclick: () => confirmBox('이 할 일을 지울까요?', () => { S.custom.extras = S.custom.extras.filter(y => y !== x); commit(`「${x.text}」 지웠어요`); }) }) : null));
+    }
+    return c;
+}
+
+// ─────────── 보드·소식 보기 ───────────
+function renderBoard(v, flows) {
+    const cols = { todo: [], wait: [], review: [], done: [] };
+    for (const f of flows) {
+        const c = curStep(f); if (c && status(c) === 'todo') cols.todo.push([f, c]);
+        for (const st of f.steps) { const s = status(st); if (s === 'wait' || s === 'review') cols[s].push([f, st]); if (s === 'done') cols.done.push([f, st]); }
+    }
+    cols.done.sort((a, b) => ss(b[1].id).at - ss(a[1].id).at); cols.done = cols.done.slice(0, 8);
+    const names = { todo: '할 일', wait: '대기', review: '확인 요청', done: '완료' };
+    v.append(h('div', { class: 'board' }, Object.entries(cols).map(([k, list]) => h('div', { class: 'col' }, h('h3', { text: `${names[k]} ${list.length}` }),
+        list.length ? list.map(([f, st]) => h('button', { type: 'button', class: 'bcard', onclick: () => openStep(f, st) }, st.title, h('small', { text: `${f.name} · ${k === 'todo' ? dueOf(st).label : person(ss(st.id).by).name}` }))) : h('p', { class: 'muted small', text: '없어요' })))));
+}
+function renderFeed(v) {
+    const c = h('section', { class: 'card' }, h('h3', { text: '소식' }));
+    c.append(S.log.length ? h('ul', { class: 'feed' }, S.log.slice(0, 80).map(l => h('li', {}, av(l.by), h('div', {}, `${person(l.by).name}님이 ${l.text}`, h('small', { text: ago(l.at) + (isNew(l.at) && l.by !== P.me ? ' · 새' : '') }))))) : h('p', { class: 'muted', text: '아직 소식이 없어요.' }));
+    v.append(c);
+}
+
+// ─────────── 콘텐츠 ───────────
+let viewWeek = weekId();
+function renderContent() {
+    const v = $('#view-content'); v.replaceChildren();
+    const ws = pd(viewWeek), we = new Date(ws.getTime() + 6 * DAY);
+    const items = S.shots.filter(x => x.week === viewWeek);
+    const cnt = (st) => items.filter(x => x.stage === st).length;
+    const posted = cnt('posted');
+    v.append(h('div', { class: 'title' }, h('h2', { text: '콘텐츠' }),
+        h('div', { class: 'chips' }, h('button', { type: 'button', class: 'link', text: '지난주', onclick: () => { viewWeek = ymd(new Date(ws.getTime() - 7 * DAY)); renderContent(); } }),
+            h('span', { class: 'muted small', text: `${md(ws)}~${md(we)}` }),
+            viewWeek !== weekId() ? h('button', { type: 'button', class: 'link', text: '다음 주', onclick: () => { viewWeek = ymd(new Date(ws.getTime() + 7 * DAY)); renderContent(); } }) : null,
+            ymd(new Date(ws.getTime() + 7 * DAY)) < weekId() ? h('button', { type: 'button', class: 'link', text: '이번 주', onclick: () => { viewWeek = weekId(); renderContent(); } }) : null)));
+    v.append(h('p', { class: 'lead', text: '「찍었어요」를 누른 장면이 여기 모여요.' }));
+    v.append(h('div', { style: 'margin-bottom:12px' }, bipCard()));
+    const pipe = h('div', { class: 'pipe num' },
+        [['shot', '찍은 장면'], ['picked', '올릴 것'], ['edit', '편집 부탁'], ['posted', '올린 것'], ['react', '반응']].map(([k, n]) =>
+            h('div', { class: k === 'posted' && posted >= 2 ? 'full' : '' }, h('b', { text: k === 'posted' ? `${posted}/3` : k === 'react' ? items.filter(x => x.reaction).length : cnt(k) }), h('span', { text: n }))));
+    const head = h('section', { class: 'card' }, pipe, h('div', { class: 'rules' },
+        h('div', { text: '· 첫 3초엔 바뀌는 장면이나 질문 하나' }), h('div', { text: `· 본문과 위치 태그에 「${S.info.dong || '동네 이름'}」` }), h('div', { text: '· 누구 탓 대신 「이번에 배운 것」으로 말하기' }), h('div', { text: '· 일주일에 2~3개 올리면 충분해요' })),
+        h('div', { class: 'acts' }, h('button', { class: 'btn main', type: 'button', text: '+ 장면 추가', onclick: () => ask('무엇을 찍었나요?', '예) 타일 샘플 고르는 손', (t) => { S.shots.unshift({ id: uid(), week: viewWeek, text: t, by: P.me, at: Date.now(), stage: 'shot' }); commit(`장면 「${t}」 추가했어요`); }) }),
+            S.info.drive ? h('a', { class: 'btn', href: S.info.drive, target: '_blank', rel: 'noopener', text: '원본 올리는 폴더' }) : null));
+    const groups = [['shot', '찍은 장면', '올릴 장면을 눌러 종류를 골라요'], ['picked', '올릴 것', '직접 올리거나 편집을 부탁해요'], ['edit', '편집 부탁', '편집한 사람이 결과물 링크를 넘겨요'], ['posted', '올린 것', '반응을 한 줄 적어 두면 2주마다 같이 봐요']];
+    const list = h('div', { class: 'stack' });
+    for (const [k, n, hint] of groups) {
+        const its = items.filter(x => x.stage === k);
+        const c = h('section', { class: 'card' }, h('div', { class: 'row-between' }, h('h3', { text: n }), h('span', { class: 'muted small num', text: its.length })), h('p', { class: 'muted small', text: hint, style: 'margin:4px 0 0' }));
+        for (const x of its) c.append(shotItem(x));
+        list.append(c);
+    }
+    const qk = viewWeek;
+    const wq = h('section', { class: 'card' }, h('h3', { text: '이번 주 질문' }), h('p', { class: 'q', text: '이번 주에 예상과 다르게 된 일이 있나요?' }),
+        ...(S.weekQ[qk] || []).map(a => answerEl(a, S.weekQ[qk], '이번 주 이야기')),
+        h('button', { class: 'btn', type: 'button', text: '답하기', style: 'margin-top:10px', onclick: () => ask('이번 주 이야기', '「준비하며 생긴 일」 콘텐츠로 올릴 수 있어요', (t) => { (S.weekQ[qk] = S.weekQ[qk] || []).push({ by: P.me, at: Date.now(), text: t }); commit('이번 주 질문에 답했어요'); }, true) }));
+    v.append(h('div', { class: 'two' }, h('div', { class: 'stack' }, head, list), h('div', { class: 'stack' }, wq)));
+}
+function shotItem(x) {
+    const acts = h('div', { class: 'acts' });
+    if (x.stage === 'shot') acts.append(...TRACKS.map(t => h('button', { class: 'btn', type: 'button', text: t, onclick: () => { x.track = t; x.stage = 'picked'; commit(`「${x.text}」 올릴 것으로 골랐어요(${t})`); } })));
+    if (x.stage === 'picked') acts.append(h('button', { class: 'btn', type: 'button', text: '편집 부탁', onclick: () => ask('어떻게 부탁할까요?', '예) 15초 릴스로, 자막은 짧게', (t) => { x.req = t; x.reqBy = P.me; x.stage = 'edit'; commit(`「${x.text}」 편집을 부탁했어요`); }, true) }),
+        h('button', { class: 'btn main', type: 'button', text: '올렸어요', onclick: () => postIt(x) }),
+        h('button', { class: 'link small', type: 'button', text: '되돌리기', onclick: () => { x.stage = 'shot'; delete x.track; commit(`「${x.text}」 찍은 장면으로 되돌렸어요`); } }));
+    if (x.stage === 'edit') {
+        if (!mine(x.reqBy)) acts.append(h('button', { class: 'btn ok', type: 'button', text: '편집 완료', onclick: () => ask('결과물 링크', '없으면 비워 두세요', (t) => { x.result = fixUrl(t); x.stage = 'picked'; x.edited = true; commit(`「${x.text}」 편집을 끝냈어요`); }, false, { optional: true }) }));
+        else acts.append(h('span', { class: 'chip wait', text: '편집 중' }), h('button', { class: 'link small', type: 'button', text: '부탁 취소', onclick: () => { x.stage = 'picked'; delete x.req; delete x.reqBy; commit(`「${x.text}」 편집 부탁을 취소했어요`); } }));
+    }
+    if (x.stage === 'posted') acts.append(h('button', { class: 'btn', type: 'button', text: x.reaction ? '반응 수정' : '반응 한 줄', disabled: x.reaction && !mine(x.reactBy), onclick: () => ask('눈에 띈 반응', '예) 저장 40, 「언제 열어요?」 댓글 많음', (t) => { x.reaction = t; x.reactBy = P.me; commit('반응을 적었어요'); }, false, { value: x.reaction }) }));
+    if (mine(x.by) && x.stage === 'shot') acts.append(h('button', { class: 'link small', type: 'button', text: '지우기', onclick: () => confirmBox('이 장면을 지울까요?', () => { S.shots = S.shots.filter(y => y !== x); commit(null); }) }));
+    return h('div', { class: 'item' }, h('div', { class: 't', text: x.text }),
+        h('div', { class: 'm', text: [x.track, `${person(x.by).name} · ${ago(x.at)}`, x.req && `부탁: ${x.req}`, x.edited && '편집 완료', x.reaction && `반응: ${x.reaction}`].filter(Boolean).join(' · ') }),
+        safeLink(x.result, '편집본'), safeLink(x.link, '올린 글'), acts);
+}
+function postIt(x) { ask('올린 글 링크', '없으면 비워 두세요', (t) => { x.link = fixUrl(t); x.stage = 'posted'; x.postedBy = P.me; commit(`「${x.text}」 올렸어요`); }, false, { optional: true }); }
+// 휴대폰에서 주소를 손으로 적으면 https://를 빼먹기 쉬워 붙여 준다
+const fixUrl = (t) => t && !/^https:\/\//.test(t) ? 'https://' + t.replace(/^http:\/\//, '') : t;
+const safeLink = (u, label) => /^https:\/\//.test(u || '') ? h('div', { class: 'm' }, `${label}: `, h('a', { href: u, target: '_blank', rel: 'noopener', text: u })) : null;
+
+// ─────────── 전략 ───────────
+const dstate = (id) => S.dec[id] || { props: [], likes: {}, history: [] };
+// 0 대표님 생각 적기 · 1 같이 고를 후보 · 2 확정
+function decStage(id) { const d = dstate(id); return d.final ? 2 : (d.props.length || d.draft) ? 1 : 0; }
+const decUnlocked = (d) => d[2] === 0 || S.dec['phase' + d[2]] || DECISIONS.filter(x => x[2] === d[2] - 1).every(x => decStage(x[0]) === 2);
+const qsOf = (id) => QUESTIONS.map((q, i) => [q, i]).filter(([q]) => q[2] === id);
+const decById = (id) => DECISIONS.find(d => d[0] === id);
+function decNext(d) {
+    const ds = dstate(d[0]);
+    if (ds.final) return `확정: ${ds.final.split('\n')[0].slice(0, 50)}`;
+    if (ds.draft) return ds.likes[P.me] ? '다음: 상대 좋아요 대기' : '다음: 최종안 확인 후 좋아요';
+    if (ds.props.length) return `다음: 최종안 적기 (후보 ${ds.props.length}개)`;
+    const left = qsOf(d[0]).filter(([, i]) => !(S.answers[i] || []).length).length;
+    return left ? `다음: 질문 ${left}개 답변` : '다음: 후보 올리기';
+}
+function decSteps(st) {
+    return h('div', { class: 'steps', 'aria-hidden': 'true' }, DEC_STAGES.map((n, j) => h('span', { class: j < st || st === 2 ? 'done' : j === st ? 'cur' : '', text: n })));
+}
+// 빌드 인 퍼블릭 설명은 처음엔 펼쳐 두고, 접으면 이 기기에서는 접힌 채로 둔다
+function bipCard() {
+    const el = h('details', { class: 'card bip', open: !P.bipClosed },
+        h('summary', { text: '빌드 인 퍼블릭이란' }),
+        h('p', { text: '가게가 바뀌는 과정을 그대로 올리는 방법이에요. 옛 간판 내리는 날, 폐업 신고하러 간 날, 벽 허무는 날, 발효종이 처음 부푼 날까지 전부 이야기가 돼요.' }),
+        h('p', { text: '보는 사람은 배우고, 공감하고, 재미있어하다가 문 여는 날 손님으로 와요. 잘 안 풀린 날도 「이번에 배운 것」으로 올리면 돼요.' }),
+        h('div', { class: 'chips', style: 'margin-top:10px' }, h('span', { class: 'chip', text: '배울 거리: 폐업 신고 순서' }), h('span', { class: 'chip', text: '공감할 거리: 옛 간판 내리던 날' }), h('span', { class: 'chip', text: '웃을 거리: 첫 반죽 실패' })));
+    el.addEventListener('toggle', () => { P.bipClosed = !el.open; savePref(); });
+    return el;
+}
+let decCat = '전체';
+function renderDecide() {
+    const v = $('#view-decide'); v.replaceChildren();
+    v.append(h('div', { class: 'title' }, h('h2', { text: '전략' }), h('p', { text: `${DECISIONS.filter(d => decStage(d[0]) === 2).length}/${DECISIONS.length} 확정` })));
+    v.append(h('p', { class: 'lead', text: '두 사람이 좋아요를 누르면 확정돼요.' }));
+    v.append(h('div', { class: 'seg', role: 'group', 'aria-label': '종류' }, ['전체', '브랜딩', '마케팅', '빌드 인 퍼블릭'].map(c => h('button', { type: 'button', 'aria-pressed': decCat === c ? 'true' : 'false', text: c, onclick: () => { decCat = c; renderDecide(); } }))));
+    const left = h('div', { class: 'stack' }, bipCard());
+    PHASES.forEach((ph, i) => {
+        const list = DECISIONS.filter(d => d[2] === i && (decCat === '전체' || d[1] === decCat));
+        if (!list.length) return;
+        const unlocked = decUnlocked(list[0]);
+        left.append(h('div', { class: 'phase-head' }, h('h3', { text: ph }), unlocked ? h('span', { class: 'muted small', text: `${list.filter(d => decStage(d[0]) === 2).length}/${list.length} 확정` }) :
+            h('button', { type: 'button', class: 'link small', text: '앞 단계를 정하면 열려요 · 먼저 열기', onclick: () => { S.dec['phase' + i] = true; commit(`「${ph}」 항목을 먼저 열었어요`); } })));
+        for (const d of list) {
+            const st = decStage(d[0]);
+            left.append(h('button', { type: 'button', class: 'card dec' + (unlocked ? '' : ' locked'), onclick: () => unlocked ? openDecision(d) : toast('앞 단계를 정하면 열려요. 「먼저 열기」로 바로 열 수 있어요') },
+                h('div', { class: 'row-between' }, h('h3', { text: d[4] }), h('span', { class: 'chip' + (st === 2 ? ' ok' : ''), text: st === 2 ? '확정' : d[1] })),
+                h('div', { class: 'muted small', style: 'margin-top:4px', text: `정하면 ${d[5]}` }),
+                h('div', { class: 'next' + (st === 2 ? ' ok' : ''), text: decNext(d) })));
+        }
+    });
+    v.append(left);
+}
+// 질문은 정보 화면에 모아 둔다: 대표님이 한 곳만 채우면 되게
+function questionsCard() {
+    const qcard = h('section', { class: 'card', id: 'questions' }, h('h3', { text: '질문' }), h('p', { class: 'muted small', text: '답변은 브랜딩과 전략을 정할 때 써요. 키보드 마이크로 말해도 돼요.' }));
+    QUESTIONS.forEach((q, i) => {
+        const ans = S.answers[i] || [];
+        qcard.append(h('div', { class: 'item' }, h('div', { class: 'm', text: decById(q[2])[3] }), h('div', { class: 't', text: q[1] }),
+            ans.length ? null : h('div', { class: 'm', style: 'white-space:pre-wrap', text: `예시) ${q[3]}` }),
+            ...ans.map(a => answerEl(a, ans, q[1])),
+            h('button', { type: 'button', class: 'link small', text: ans.length ? '+ 답 추가' : '답하기', onclick: () => answerQ(i) })));
+    });
+    return qcard;
+}
+// 답은 쓴 사람만 고치고 지운다
+function answerEl(a, list, title) {
+    return h('div', { class: 'answer' }, a.text, h('small', {}, `${person(a.by).name} · ${ago(a.at)}`,
+        mine(a.by) ? [h('button', { type: 'button', class: 'link small', style: 'margin-left:8px', text: '수정', onclick: () => ask(title, '', (t) => { a.text = t; a.at = Date.now(); commit('답을 고쳤어요'); }, true, { value: a.text }) }),
+            h('button', { type: 'button', class: 'link small', style: 'margin-left:8px', text: '삭제', onclick: () => dropWithUndo(list, a) })] : null));
+}
+// 지우기는 묻지 않고 바로 하되, 잘못 누른 경우를 위해 되돌리기를 남긴다
+function dropWithUndo(list, item) {
+    const i = list.indexOf(item); if (i < 0) return;
+    list.splice(i, 1); commit(null);
+    toast('지웠어요', () => { list.splice(i, 0, item); commit(null); });
+}
+function answerQ(i, after) { ask(QUESTIONS[i][1], `예시) ${QUESTIONS[i][3]}`, (t) => { (S.answers[i] = S.answers[i] || []).push({ by: P.me, at: Date.now(), text: t }); commit('질문에 답했어요'); if (after) after(); }, true); }
+function openDecision(d) {
+    const id = d[0], ds = dstate(id), st = decStage(id);
+    const reopen = () => openDecision(d);
+    const qs = qsOf(id);
+    const likeIds = Object.keys(ds.likes || {});
+    const step1 = h('div', { class: 'sec' }, h('span', { class: 'label', text: '① 답변' }),
+        qs.length ? qs.map(([q, i]) => h('div', { class: 'item' }, h('div', { class: 't', text: q[1] }),
+            (S.answers[i] || []).length ? (S.answers[i] || []).map(a => h('div', { class: 'answer' }, a.text, h('small', { text: person(a.by).name }))) : h('div', { class: 'm', style: 'white-space:pre-wrap', text: `예시) ${q[3]}` }),
+            h('button', { type: 'button', class: 'link small', text: (S.answers[i] || []).length ? '+ 답 추가' : '답하기', onclick: () => answerQ(i, reopen) }))) :
+            h('p', { class: 'muted small', text: '질문 없음. ②에 바로 후보를 올려요.' }));
+    const step2 = h('div', { class: 'sec' }, h('span', { class: 'label', text: '② 후보' }),
+        h('div', { class: 'howto' }, h('div', { text: d[6] }), h('div', { class: 'ex' }, h('div', { class: 'label', text: '예시' }), h('div', { style: 'white-space:pre-wrap', text: fill(d[7]) }))),
+        ...ds.props.map(p => h('div', { class: 'prop' }, p.text, h('small', {}, `${person(p.by).name} · ${ago(p.at)}`, mine(p.by) && !ds.final ? h('button', { type: 'button', class: 'link small', style: 'margin-left:8px', text: '지우기', onclick: () => dropWithUndo(ds.props, p) }) : null))),
+        ds.final ? null : h('button', { type: 'button', class: 'link', text: '+ 후보 추가', onclick: () => ask('후보 추가', d[6], (t) => { ds.props.push({ id: uid(), by: P.me, at: Date.now(), text: t }); S.dec[id] = ds; commit(`「${d[3]}」 후보를 올렸어요`); reopen(); }, true) }),
+        h('div', { style: 'margin-top:10px' }, h('span', { class: 'label', text: '댓글' }), commentsBox('d-' + id, reopen)));
+    const step3 = h('div', { class: 'sec' }, h('span', { class: 'label', text: '③ 확정' }),
+        ds.final ? h('div', {}, h('div', { class: 'final', text: ds.final }), h('p', { class: 'muted small', text: `${likeIds.map(x => person(x).name).join(', ')} 좋아요 · ${ago(ds.finalAt)}` }), h('button', { type: 'button', class: 'btn', text: '다시 정하기', onclick: () => { ds.history.push({ text: ds.final, at: ds.finalAt }); ds.final = ''; ds.likes = {}; S.dec[id] = ds; commit(`「${d[3]}」 다시 정하기로 했어요`); reopen(); } })) :
+        h('div', {}, ds.draft ? h('div', { class: 'final', text: ds.draft }) : h('p', { class: 'muted small', text: '고른 후보를 최종안으로 적고, 두 사람이 좋아요를 누르면 확정돼요.' }),
+            h('div', { class: 'acts' }, h('button', { class: 'btn', type: 'button', text: ds.draft ? '최종안 수정' : '최종안 적기', disabled: ds.draft && !mine(ds.draftBy), onclick: () => ask('최종안', '후보와 댓글을 모아 적어요', (t) => { ds.draft = t; ds.draftBy = P.me; ds.likes = {}; S.dec[id] = ds; commit(`「${d[3]}」 최종안을 적었어요`); reopen(); }, true, { value: ds.draft }) }),
+                ds.draft ? h('button', { class: 'btn ok', type: 'button', text: ds.likes[P.me] ? '좋아요 취소' : `좋아요 (${likeIds.length}/2)`, onclick: () => like(d, ds) }) : null)));
+    sheet(h('h3', { id: 'sheetTitle', text: d[4] }), h('p', { class: 'muted small', text: `${d[1]} · 정하면 ${d[5]}` }), decSteps(st), step1, step2, step3,
+        ds.history.length ? h('div', { class: 'sec' }, h('span', { class: 'label', text: '전에 정했던 것' }), ds.history.map(x => h('p', { class: 'muted small', text: `${x.text} (${ago(x.at)})` }))) : null,
+        h('div', { class: 'acts' }, h('button', { class: 'btn wide line', type: 'button', text: '닫기', onclick: () => $('#sheet').close() })));
+    sheetRefresh = reopen;
+}
+function like(d, ds) {
+    ds.likes = { ...ds.likes }; if (ds.likes[P.me]) delete ds.likes[P.me]; else ds.likes[P.me] = true;
+    if (Object.keys(ds.likes).length >= 2) { ds.final = ds.draft; ds.finalAt = Date.now(); ds.draft = ''; toast(`「${d[3]}」 확정했어요`); }
+    S.dec[d[0]] = ds; commit(ds.final ? `「${d[3]}」 확정했어요` : `「${d[3]}」 좋아요를 눌렀어요`); openDecision(d);
+}
+// 정한 내용이 할 일 쪽에 보이는 곳
+const decided = (id) => (S.dec[id] || {}).final || '';
+
+// ─────────── 정보 ───────────
+function renderInfo() {
+    const v = $('#view-info'); v.replaceChildren();
+    const empty = INFO.filter(f => !S.info[f[0]]).length;
+    const unanswered = QUESTIONS.filter((q, i) => !(S.answers[i] || []).length).length;
+    v.append(h('div', { class: 'title' }, h('h2', { text: '정보' }), h('p', { text: `기본 ${INFO.length - empty}/${INFO.length} · 질문 ${QUESTIONS.length - unanswered}/${QUESTIONS.length}` })));
+    v.append(h('p', { class: 'lead', text: '아는 것만 적어요. 자동 저장돼요.' }));
+    const card = h('section', { class: 'card' });
+    const dateIds = ['consStart', 'consEnd', 'equip', 'preopen', 'open'];
+    const fieldEl = ([id, label, hint, type]) => {
+        const inp = type === 'area' ? h('textarea', { id: 'f-' + id }) : h('input', { id: 'f-' + id, type: type === 'date' ? 'date' : type === 'url' ? 'url' : 'text' });
+        inp.value = S.info[id] || '';
+        const by = S.infoBy[id];
+        const saved = h('div', { class: 'saved', text: by ? `${person(by.by).name} · ${ago(by.at)}` : '' });
+        let tm;
+        const write = () => {
+            if ((S.info[id] || '') === inp.value) return;
+            if (type === 'url' && inp.value && !/^https:\/\//.test(inp.value)) { saved.textContent = 'https:// 로 시작하는 주소를 넣어 주세요'; return; }
+            S.info[id] = inp.value; S.infoBy[id] = { by: P.me, at: Date.now() };
+            // 같은 사람이 같은 칸을 10분 안에 다시 쓰면 소식을 새로 쌓지 않고 시간만 바꾼다
+            const top = S.log[0], text = `「${label}」 적었어요`;
+            if (top && top.by === P.me && top.text === text && Date.now() - top.at < 10 * 60e3) top.at = Date.now(); else log(text);
+            save();
+            saved.textContent = '저장됨'; renderHead(); renderBadges();
+        };
+        inp.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(write, type === 'date' ? 0 : 700); });
+        inp.addEventListener('blur', write);
+        return h('div', { class: 'field' }, h('label', { for: 'f-' + id, text: label }), hint ? h('p', { class: 'hint', text: hint }) : null, inp, saved);
+    };
+    card.append(...INFO.slice(0, 3).map(fieldEl));
+    card.append(h('div', { class: 'dates' }, ...INFO.filter(f => dateIds.includes(f[0])).map(fieldEl)));
+    const ap = h('input', { type: 'checkbox', id: 'approx' }); ap.checked = !!S.approx;
+    ap.onchange = () => { S.approx = ap.checked; commit(ap.checked ? '날짜를 대략으로 표시했어요' : '날짜를 확정으로 바꿨어요'); };
+    card.append(h('label', { class: 'check-inline', for: 'approx' }, ap, '날짜는 아직 대략이에요'));
+    card.append(...INFO.slice(8).map(fieldEl));
+    const people = h('section', { class: 'card' }, h('h3', { text: '멤버' }), h('p', { class: 'muted small', text: '체크·댓글·글에 이 이름이 붙어요. 내가 쓴 것만 고치고 지울 수 있어요.' }),
+        h('div', { class: 'people', style: 'margin-top:10px' }, S.people.map(p => h('span', { class: 'person' }, av(p.id), p.name + (p.id === P.me ? ' (나)' : '')))),
+        h('div', { class: 'chips' }, h('button', { type: 'button', class: 'link', text: '내 이름 수정', onclick: renameMe }), h('button', { type: 'button', class: 'link', style: 'margin-left:12px', text: '다른 이름으로', onclick: () => onboard(0) })));
+    v.append(h('div', { class: 'two' }, h('div', { class: 'stack' }, card), h('div', { class: 'stack' }, questionsCard(), people)));
+}
+
+function renameMe() {
+    const p = S.people.find(x => x.id === P.me);
+    if (!p) return onboard(0);
+    ask('내 이름 수정', '', (t) => {
+        if (S.people.some(x => x.name === t && x.id !== p.id)) { toast('다른 사람이 쓰는 이름이에요'); return; }
+        p.name = t; commit(`이름을 바꿨어요: ${t}`);
+    }, false, { value: p.name });
+}
+
+// ─────────── 아래 창들 ───────────
+// 단계·전략 창이 열린 채 체크하면 창도 새 상태로 다시 그린다(render 끝에서 부름)
+let sheetRefresh = null;
+function sheet(...kids) {
+    sheetRefresh = null;
+    $('#sheetBody').replaceChildren(h('div', { class: 'grip' }), ...kids.flat().filter(k => k != null && k !== false));
+    if (!$('#sheet').open) $('#sheet').showModal();
+    // 창은 맨 위 층이라 바깥 알림이 가려진다. 창 안으로 옮겨 붙인다
+    $('#sheet').append($('#toast'));
+}
+function refreshSheet() {
+    const dlg = $('#sheet');
+    if (!sheetRefresh || !dlg.open) return;
+    const top = dlg.scrollTop, typed = [...dlg.querySelectorAll('textarea')].map(t => t.value);
+    sheetRefresh();
+    dlg.querySelectorAll('textarea').forEach((t, i) => { if (typed[i]) t.value = typed[i]; });
+    dlg.scrollTop = top;
+}
+const entered = () => P.me && P.onboarded;
+$('#sheet').addEventListener('click', (e) => { if (e.target === $('#sheet') && entered()) $('#sheet').close(); });
+$('#sheet').addEventListener('cancel', (e) => { if (!entered()) e.preventDefault(); });
+// close 이벤트는 늦게 와서 그 사이 창이 다시 열렸을 수 있다
+$('#sheet').addEventListener('close', () => { if ($('#sheet').open) return; sheetRefresh = null; document.body.append($('#toast')); });
+function ask(title, hint, cb, area, opts = {}) {
+    const inp = area ? h('textarea', { 'aria-label': title }) : h('input', { type: 'text', 'aria-label': title });
+    inp.value = opts.value || '';
+    sheet(h('h3', { id: 'sheetTitle', text: title }), hint ? h('p', { class: 'muted small', text: hint }) : null, h('div', { style: 'margin-top:12px' }, inp),
+        h('div', { class: 'acts' }, h('button', { class: 'btn line', type: 'button', text: '닫기', onclick: () => $('#sheet').close() }), h('span', { class: 'spacer' }),
+            h('button', { class: 'btn main', type: 'button', text: '저장', onclick: () => { const t = inp.value.trim(); if (!t && !opts.optional) { inp.focus(); return; } $('#sheet').close(); cb(t); } })));
+    setTimeout(() => inp.focus(), 50);
+}
+function confirmBox(text, cb) {
+    sheet(h('h3', { id: 'sheetTitle', text }), h('div', { class: 'acts' }, h('button', { class: 'btn line', type: 'button', text: '아니요', onclick: () => $('#sheet').close() }), h('span', { class: 'spacer' }), h('button', { class: 'btn main', type: 'button', text: '네', onclick: () => { $('#sheet').close(); cb(); } })));
+}
+function openShotAsk(st, done) {
+    sheet(h('h3', { id: 'sheetTitle', text: '이 장면 찍었나요?' }), h('div', { class: 'shot' }, h('span', { text: st.shot })),
+        h('p', { class: 'muted small', text: '찍었으면 「콘텐츠」에 모여요. 원본은 「자료」 폴더에 올려요.' }),
+        h('div', { class: 'acts' }, h('button', { class: 'btn', type: 'button', text: '이번엔 못 찍었어요', onclick: () => { $('#sheet').close(); done('no'); } }), h('span', { class: 'spacer' }), h('button', { class: 'btn main', type: 'button', text: '찍었어요', onclick: () => { $('#sheet').close(); done('yes'); } })));
+}
+function openHow(st) {
+    const x = HOWTO[st.how];
+    sheet(h('h3', { id: 'sheetTitle', text: `${st.title} · 쓰는 법` }),
+        h('div', { class: 'howto', style: 'margin-top:12px' }, h('ul', {}, x.lines.map(l => h('li', { text: l }))), h('div', { class: 'ex' }, h('div', { class: 'label', text: '예시' }), h('div', { style: 'white-space:pre-wrap', text: fill(x.ex) }))),
+        decided('tone') ? h('div', { class: 'sec' }, h('span', { class: 'label', text: '말투' }), h('div', { class: 'final', text: decided('tone') })) : null,
+        st.how === 'karrot' && decided('keyword') ? h('div', { class: 'sec' }, h('span', { class: 'label', text: '동네 키워드' }), h('div', { class: 'final', text: decided('keyword') })) : null,
+        ['bio', 'place', 'poster'].includes(st.how) && decided('intro') ? h('div', { class: 'sec' }, h('span', { class: 'label', text: '소개 세 문장' }), h('div', { class: 'final', text: decided('intro') })) : null,
+        h('p', { class: 'muted small', style: 'margin-top:12px', text: AVOID }),
+        h('div', { class: 'acts' }, h('button', { class: 'btn wide line', type: 'button', text: '닫기', onclick: () => $('#sheet').close() })));
+}
+function commentsBox(key, reopen) {
+    const list = S.comments[key] || [];
+    const inp = h('textarea', { 'aria-label': '댓글', placeholder: '댓글이나 링크를 남겨요' });
+    return h('div', {}, list.length ? list.map(c => h('div', { class: 'comment' }, h('div', { class: 'who' }, av(c.by), `${person(c.by).name} · ${ago(c.at)}`,
+        mine(c.by) ? h('button', { type: 'button', class: 'link small', text: '지우기', onclick: () => dropWithUndo(list, c) }) : null), h('div', { class: 'body' }, ...linkify(c.text)))) : h('p', { class: 'muted small', text: '아직 댓글이 없어요.' }),
+        h('div', { style: 'margin-top:8px' }, inp), h('div', { class: 'acts' }, h('span', { class: 'spacer' }), h('button', { class: 'btn main', type: 'button', text: '등록', onclick: () => { const t = inp.value.trim(); if (!t) return; addComment(key, t); commit('댓글을 남겼어요', key); reopen(); } })));
+}
+function addComment(key, text) { (S.comments[key] = S.comments[key] || []).push({ id: uid(), by: P.me, at: Date.now(), text }); }
+function linkify(t) { return t.split(/(https:\/\/\S+)/).map(p => /^https:\/\//.test(p) ? h('a', { href: p, target: '_blank', rel: 'noopener', text: p }) : p); }
+function openStep(f, st, focusComment) {
+    // 다시 그릴 때 더하거나 지운 항목이 반영되게 id로 새로 찾는다
+    f = allFlows().find(x => x.id === f.id); st = f && f.steps.find(x => x.id === st.id);
+    if (!st) { $('#sheet').close(); return; }
+    sheet(h('p', { class: 'muted small', text: f.name }), h('h3', { id: 'sheetTitle', text: st.title }), stepper(f, curStep(f)), h('div', { class: 'sec' }, stepBody(f, st, true)),
+        h('div', { class: 'sec' }, h('span', { class: 'label', text: '기한 바꾸기' }), (() => { const i = h('input', { type: 'date', 'aria-label': '기한' }); i.value = ss(st.id).date || ''; i.onchange = () => { S.steps[st.id] = { ...ss(st.id), date: i.value }; commit(`「${st.title}」 기한을 바꿨어요`); }; return i; })()),
+        h('div', { class: 'sec' }, h('span', { class: 'label', text: '댓글·링크' }), commentsBox(st.id, () => openStep(f, st))),
+        h('div', { class: 'acts' }, !finished(st) ? h('button', { class: 'btn', type: 'button', text: '해당 없음으로 표시', onclick: () => { $('#sheet').close(); setStatus(st, 'na', `「${st.title}」 해당 없음으로 표시했어요`); } }) : null,
+            mine(st.by) ? h('button', { class: 'btn', type: 'button', text: '이 단계 지우기', onclick: () => confirmBox('이 단계를 지울까요?', () => { S.custom.steps[f.id] = (S.custom.steps[f.id] || []).filter(x => x.id !== st.id); commit(`「${st.title}」 단계를 지웠어요`); }) }) : null,
+            h('button', { class: 'btn', type: 'button', text: '+ 단계 추가', onclick: () => addStep(f) }), h('span', { class: 'spacer' }), h('button', { class: 'btn line', type: 'button', text: '닫기', onclick: () => $('#sheet').close() })));
+    if (focusComment) setTimeout(() => $('#sheetBody textarea')?.focus(), 80);
+    sheetRefresh = () => openStep(f, st);
+}
+function addSub(st) { ask('어떤 항목을 추가할까요?', '예) 간판 업체 견적 2곳 비교', (t) => { (S.custom.subs[st.id] = S.custom.subs[st.id] || []).push({ id: uid(), text: t, by: P.me }); commit(`「${st.title}」에 항목을 추가했어요`); }); }
+function addStep(f) { ask(`「${f.name}」에 단계 추가`, '맨 뒤에 붙어요', (t) => { (S.custom.steps[f.id] = S.custom.steps[f.id] || []).push({ id: uid(), title: t, by: P.me }); commit(`「${f.name}」에 「${t}」 단계를 추가했어요`); }); }
+function addFlow() { ask('새 목록 이름', '예) 중고 집기 팔기, 간판 업체 고르기', (t) => { const id = 'u' + uid(); S.custom.flows.push({ id, name: t, by: P.me }); (S.custom.steps[id] = []).push({ id: uid(), title: '첫 단계', by: P.me }); P.open[id] = true; savePref(); commit(`「${t}」 목록을 만들었어요`); }); }
+
+// ─────────── 처음 들어올 때 ───────────
+function onboard(stage) {
+    if (stage === 0) {
+        // 이름은 누가 썼는지 남기는 용도라 고르지 않고 적는다. 같은 이름이면 같은 사람으로 본다
+        const nameIn = h('input', { type: 'text', id: 'ob-name', autocomplete: 'name' });
+        // 날짜 단계에서 「이전」으로 돌아왔을 때만 적던 이름을 채운다
+        nameIn.value = P.me && !P.onboarded ? person(P.me).name : '';
+        const enter = () => {
+            const n = nameIn.value.trim(); if (!n) { nameIn.focus(); return; }
+            let p = S.people.find(x => x.name === n);
+            if (!p) { p = { id: 'p' + uid(), name: n, color: COLORS[S.people.length % COLORS.length] }; S.people.push(p); save(); }
+            P.me = p.id; savePref();
+            if (P.onboarded) { $('#sheet').close(); render(); } else onboard(1);
+        };
+        nameIn.addEventListener('keydown', (e) => { if (e.key === 'Enter') enter(); });
+        sheet(h('h3', { id: 'sheetTitle', text: '이름을 입력하세요' }), h('p', { class: 'muted small', text: '체크와 글에 이 이름이 붙어요. 이 기기가 기억해요.' }),
+            h('div', { class: 'field' }, h('label', { for: 'ob-name', class: 'small muted', text: '이름' }), nameIn),
+            h('div', { class: 'acts' }, P.onboarded ? h('button', { class: 'btn line', type: 'button', text: '닫기', onclick: () => $('#sheet').close() }) : null, h('span', { class: 'spacer' }), h('button', { class: 'btn main', type: 'button', text: '들어가기', onclick: enter })));
+        setTimeout(() => nameIn.focus(), 50);
+    } else if (stage === 1) {
+        const pre = h('input', { type: 'date', id: 'ob-pre', 'aria-label': '가오픈' }), ce = h('input', { type: 'date', id: 'ob-ce', 'aria-label': '공사 끝나는 날' });
+        pre.value = S.info.preopen || ''; ce.value = S.info.consEnd || '';
+        const ap = h('input', { type: 'checkbox', id: 'ob-ap' }); ap.checked = !!S.approx;
+        sheet(h('h3', { id: 'sheetTitle', text: '날짜 두 개만 알려 주세요' }), h('p', { class: 'muted small', text: '할 일 순서와 기한이 이 날짜로 계산돼요. 정확하지 않아도 돼요.' }),
+            h('div', { class: 'dates', style: 'margin-top:12px' }, h('div', { class: 'field' }, h('label', { for: 'ob-pre', text: '가오픈' }), pre), h('div', { class: 'field' }, h('label', { for: 'ob-ce', text: '공사 끝나는 날' }), ce)),
+            h('label', { class: 'check-inline', for: 'ob-ap' }, ap, '아직 대략이에요'),
+            h('div', { class: 'acts' }, h('button', { class: 'btn line', type: 'button', text: '이전', onclick: () => onboard(0) }), h('button', { class: 'btn line', type: 'button', text: '나중에', onclick: () => onboard(2) }), h('span', { class: 'spacer' }),
+                h('button', { class: 'btn main', type: 'button', text: '다음', onclick: () => { if (pre.value) S.info.preopen = pre.value; if (ce.value) S.info.consEnd = ce.value; S.approx = ap.checked; save(); onboard(2); } })));
+    } else {
+        const picked = new Set();
+        sheet(h('h3', { id: 'sheetTitle', text: '이미 끝난 일을 골라 주세요' }), h('p', { class: 'muted small', text: '세부 항목은 나중에 다시 확인하도록 표시돼요.' }),
+            h('div', { class: 'onb-list' }, allFlows().map(f => h('div', { class: 'onb-flow' }, h('b', { text: f.name }), h('div', { class: 'chips' }, f.steps.map(st => h('button', { type: 'button', 'aria-pressed': 'false', text: st.title, onclick: (e) => { const on = !picked.has(st.id); on ? picked.add(st.id) : picked.delete(st.id); e.currentTarget.setAttribute('aria-pressed', on); } })))))),
+            h('div', { class: 'acts stick' }, h('button', { class: 'btn line', type: 'button', text: '이전', onclick: () => onboard(1) }), h('button', { class: 'btn line', type: 'button', text: '건너뛰기', onclick: () => endOnboard(picked, true) }), h('span', { class: 'spacer' }), h('button', { class: 'btn main', type: 'button', text: '시작하기', onclick: () => endOnboard(picked) })));
+    }
+}
+function endOnboard(picked, skip) {
+    if (!skip) for (const id of picked) S.steps[id] = { ...ss(id), status: 'done', bulk: true, by: P.me, at: Date.now() };
+    P.onboarded = true; savePref(); $('#sheet').close();
+    commit(picked.size && !skip ? `이미 끝난 단계 ${picked.size}개를 체크했어요` : '작업방에 들어왔어요');
+}
+
+// ─────────── 보기 설정 ───────────
+const SECTIONS = () => [...allFlows().map(f => ['f-' + f.id, f.name]), ['extras', '기타'], ['week', '업로드'], ['decide', '전략'], ['ask', '질문'], ['news', '소식']];
+function renderPop() {
+    const pop = $('#pop');
+    const file = h('input', { type: 'file', accept: '.json,application/json', hidden: true, onchange: (e) => { importData(e.target.files[0]); e.target.value = ''; } });
+    pop.replaceChildren(h('h4', { text: '보기' }), h('div', { class: 'segs' }, [['flow', '단계별'], ['board', '상태별'], ['feed', '소식']].map(([k, n]) => h('button', { type: 'button', 'aria-pressed': P.mode === k ? 'true' : 'false', text: n, onclick: () => { P.mode = k; savePref(); go('now'); renderPop(); } }))),
+        h('h4', { text: '표시' }), ...SECTIONS().map(([k, n]) => h('button', { type: 'button', class: 'sw', role: 'switch', 'aria-checked': P.hidden[k] ? 'false' : 'true', onclick: () => { P.hidden[k] = !P.hidden[k]; savePref(); renderPop(); render(); } }, n, h('span', { class: 'tg' }))),
+        h('p', { class: 'muted small', text: '이 설정은 이 기기에만 저장돼요.' }),
+        h('h4', { text: '백업', style: 'margin-top:14px' }), h('p', { class: 'muted small', style: 'margin:0', text: '지금은 이 기기에만 저장돼요. 가끔 내보내기로 백업해 두세요.' }),
+        h('div', { class: 'acts', style: 'margin-top:8px' }, h('button', { class: 'btn', type: 'button', text: '내보내기', onclick: exportData }),
+            h('button', { class: 'btn', type: 'button', text: '가져오기', onclick: () => file.click() }), file));
+}
+function exportData() {
+    const a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' })), download: `작업방_${ymd(today())}.json` });
+    a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function importData(f) {
+    if (!f) return;
+    f.text().then((t) => {
+        const data = JSON.parse(t);
+        if (!data || !Array.isArray(data.people) || !data.custom || !Array.isArray(data.custom.flows)) throw new Error('형식');
+        confirmBox('지금 내용을 이 파일로 바꿀까요?', () => {
+            const old = S;
+            S = Object.assign(blank(), data); S.custom = Object.assign(blank().custom, data.custom);
+            // 그려 보다 깨지면 저장하지 않고 원래대로 돌린다
+            try { render(); } catch (e) { S = old; render(); toast('이 파일은 가져올 수 없어요'); return; }
+            save(); toast('가져왔어요');
+        });
+    }).catch(() => toast('이 파일은 가져올 수 없어요'));
+}
+$('#viewBtn').onclick = (e) => { e.stopPropagation(); const p = $('#pop'); p.hidden = !p.hidden; $('#viewBtn').setAttribute('aria-expanded', !p.hidden); if (!p.hidden) renderPop(); };
+document.addEventListener('click', (e) => { if (!$('#pop').hidden && !e.composedPath().includes($('#pop'))) { $('#pop').hidden = true; $('#viewBtn').setAttribute('aria-expanded', 'false'); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('#pop').hidden = true; });
+
+// ─────────── 화면 전환 ───────────
+let current = 'now';
+function go(view, anchor) {
+    current = view; if (location.hash !== '#' + view) history.pushState(null, '', '#' + view);
+    show();
+    if (anchor) requestAnimationFrame(() => { const n = document.getElementById(anchor); if (n) { n.scrollIntoView({ behavior: 'smooth', block: 'start' }); if (n.focus) n.focus({ preventScroll: true }); } });
+}
+function show() {
+    document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'view-' + current));
+    document.querySelectorAll('nav.tabs a').forEach(a => a.dataset.view === current ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    if (current === 'info') renderInfo();
+    window.scrollTo({ top: 0 });
+}
+document.querySelectorAll('nav.tabs a').forEach(a => a.addEventListener('click', (e) => { e.preventDefault(); if (a.dataset.view === 'now' && current === 'now') { P.mode = 'flow'; savePref(); render(); } go(a.dataset.view); }));
+window.addEventListener('popstate', () => { current = (location.hash.slice(1) || 'now'); show(); });
+
+function renderBadges() {
+    const set = (id, n) => { const b = $(id); b.hidden = !n; b.textContent = n; };
+    const flows = allFlows();
+    set('#b-now', flows.flatMap(f => f.steps).filter(st => !finished(st) && dueOf(st).cls === 'late').length + flows.flatMap(f => f.steps).filter(st => status(st) === 'review' && !mine(ss(st.id).by)).length);
+    set('#b-content', S.shots.filter(x => x.stage === 'edit' && !mine(x.reqBy)).length);
+    set('#b-decide', DECISIONS.filter(d => { const ds = S.dec[d[0]]; return ds && ds.draft && !ds.likes[P.me]; }).length);
+    set('#b-info', ['names', 'dong', 'preopen', 'consEnd'].filter(k => !S.info[k]).length);
+}
+function render() {
+    renderHead(); renderBadges(); renderNow(); renderContent(); renderDecide();
+    if (current === 'info' && !document.activeElement?.id?.startsWith('f-')) renderInfo();
+    refreshSheet();
+}
+
+current = ['now', 'content', 'decide', 'info'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'now';
+render(); show();
+// 처음 들어올 때는 서버 내용을 받은 뒤에 이름을 묻는다(같은 이름을 알아보려고)
+tick().finally(() => { P.lastSeen = Date.now(); savePref(); if (!P.me || !P.onboarded) onboard(P.me ? 1 : 0); });
+</script>
+</body>
+</html>
