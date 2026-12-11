@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- v2.3 · 2026-12-11 · 정보 화면 맨 위에 진행 카드(할 일·전략·질문·업로드 숫자, 최근 소식 3개) / v2.2 · 2026-12-11 · 첫 화면을 정보로, 빈 칸을 맨 위에 모음, 소식을 누르면 그 일로 감 / v2.1 · 2026-12-06 · 여럿이 함께 쓰기(Supabase에 값 하나씩 저장·지운 것은 표시만·옛 값 기록) / v2.0 · 2026-12-06 · UX 점검 반영(제미나이 검토 13건) / v1.9 · 2026-12-06 · 질문을 정보 화면으로 모음(기본 + 질문을 한 곳에서) / v1.8 · 2026-12-06 · 남은 빵 쓰임(나눔·빵 음료)을 할 일·질문·투표 예시에 넣음 / v1.7 · 2026-12-06 · 새 검수자 표대로 문구 78곳 고침(버튼은 명사, 묶음→목록, 대기·완료·수정 요청) / v1.6 · 2026-12-06 · 메뉴·제목을 한 단어로(할 일·콘텐츠·전략·정보·질문), 설명 문장 줄임 / v1.5 · 2026-12-06 · 전략를 질문 제목·정하면 좋은 점·지금 할 일·예시로, 빌드 인 퍼블릭 설명 추가 / v1.4 · 2026-12-06 · 대표님께 묻는 질문 18개로 다시: 브랜딩 결정마다 필요한 재료로 / v1.3 · 2026-12-06 · 화면 말 다듬기(흐름→묶음, 칸→항목, 안→제안, 기록 문장을 말하듯이) / v1.2 · 2026-12-06 · 자료 폴더 주소를 기본값으로 / v1.1 · 2026-12-06 · 들어올 때 이름만 적기(미리 넣은 역할 이름 없앰) / v1.0 · 기획안 v7: 할 일(흐름 6개) · 콘텐츠 · 전략 · 정보. 저장은 이 기기에만 -->
+<!-- v2.4 · 2026-12-11 · 페이지 안 알림 띠(서버 notice, 사람마다 한 번) / v2.3 · 2026-12-11 · 정보 화면 맨 위에 진행 카드(할 일·전략·질문·업로드 숫자, 최근 소식 3개) / v2.2 · 2026-12-11 · 첫 화면을 정보로, 빈 칸을 맨 위에 모음, 소식을 누르면 그 일로 감 / v2.1 · 2026-12-06 · 여럿이 함께 쓰기(Supabase에 값 하나씩 저장·지운 것은 표시만·옛 값 기록) / v2.0 · 2026-12-06 · UX 점검 반영(제미나이 검토 13건) / v1.9 · 2026-12-06 · 질문을 정보 화면으로 모음(기본 + 질문을 한 곳에서) / v1.8 · 2026-12-06 · 남은 빵 쓰임(나눔·빵 음료)을 할 일·질문·투표 예시에 넣음 / v1.7 · 2026-12-06 · 새 검수자 표대로 문구 78곳 고침(버튼은 명사, 묶음→목록, 대기·완료·수정 요청) / v1.6 · 2026-12-06 · 메뉴·제목을 한 단어로(할 일·콘텐츠·전략·정보·질문), 설명 문장 줄임 / v1.5 · 2026-12-06 · 전략를 질문 제목·정하면 좋은 점·지금 할 일·예시로, 빌드 인 퍼블릭 설명 추가 / v1.4 · 2026-12-06 · 대표님께 묻는 질문 18개로 다시: 브랜딩 결정마다 필요한 재료로 / v1.3 · 2026-12-06 · 화면 말 다듬기(흐름→묶음, 칸→항목, 안→제안, 기록 문장을 말하듯이) / v1.2 · 2026-12-06 · 자료 폴더 주소를 기본값으로 / v1.1 · 2026-12-06 · 들어올 때 이름만 적기(미리 넣은 역할 이름 없앰) / v1.0 · 기획안 v7: 할 일(흐름 6개) · 콘텐츠 · 전략 · 정보. 저장은 이 기기에만 -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -239,6 +239,11 @@ dialog::backdrop { background: rgba(46,32,25,.45); }
 /* 처음 들어올 때 끝난 단계 목록이 길어도 버튼이 창 아래에 보이게 */
 .acts.stick { position: sticky; bottom: 0; background: #fff; padding: 12px 0; box-shadow: 0 -1px 0 var(--line); }
 .toast { position: fixed; left: 50%; bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 14px); z-index: 60; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; display: flex; align-items: center; gap: 12px; background: var(--rye); color: var(--cream-text); border-radius: 14px; padding: 12px 12px 12px 16px; font-size: 14px; max-width: calc(100% - 32px); width: max-content; transition: opacity .2s, transform .26s; }
+.notice { max-width: 1120px; margin: 12px auto 0; padding: 0 12px; }
+.notice > div { display: flex; align-items: center; gap: 8px; background: var(--rye); color: var(--cream-text); border-radius: 14px; padding: 6px 6px 6px 16px; animation: drop .3s ease-out; }
+.notice .msg { flex: 1; text-align: left; font-weight: 700; color: inherit; min-height: 44px; }
+.notice .x { width: 44px; height: 44px; border-radius: 10px; color: inherit; font-size: 20px; }
+@keyframes drop { from { transform: translateY(-8px); opacity: 0; } }
 .toast.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
 .toast button { background: rgba(255,255,255,.14); border-radius: 9px; padding: 6px 10px; font-weight: 700; font-size: 13px; color: inherit; }
 
@@ -273,6 +278,7 @@ dialog::backdrop { background: rgba(46,32,25,.45); }
     <div class="pop" id="pop" hidden></div>
 </header>
 
+<div class="notice" id="notice" role="status" hidden></div>
 <main>
     <section class="view" id="view-now" aria-label="할 일"></section>
     <section class="view" id="view-content" aria-label="콘텐츠"></section>
@@ -1251,7 +1257,16 @@ function renderBadges() {
     set('#b-decide', DECISIONS.filter(d => { const ds = S.dec[d[0]]; return ds && ds.draft && !ds.likes[P.me]; }).length);
     set('#b-info', ['names', 'dong', 'preopen', 'consEnd'].filter(k => !S.info[k]).length);
 }
+function renderNotice() {
+    const n = S.notice, box = $('#notice');
+    if (!n || !n.id || !n.text || P.noticeSeen === n.id) { box.hidden = true; return; }
+    const close = () => { P.noticeSeen = n.id; savePref(); box.hidden = true; };
+    box.replaceChildren(h('div', {}, h('button', { type: 'button', class: 'msg', text: `${n.text} ›`, onclick: () => { close(); showFeed(); } }),
+        h('button', { type: 'button', class: 'x', 'aria-label': '알림 닫기', text: '×', onclick: close })));
+    box.hidden = false;
+}
 function render() {
+    renderNotice();
     renderHead(); renderBadges(); renderNow(); renderContent(); renderDecide();
     if (current === 'info' && !document.activeElement?.id?.startsWith('f-')) renderInfo();
     refreshSheet();
