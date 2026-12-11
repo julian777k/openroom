@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- v2.1 · 2026-12-06 · 여럿이 함께 쓰기(Supabase에 값 하나씩 저장·지운 것은 표시만·옛 값 기록) / v2.0 · 2026-12-06 · UX 점검 반영(제미나이 검토 13건) / v1.9 · 2026-12-06 · 질문을 정보 화면으로 모음(기본 + 질문을 한 곳에서) / v1.8 · 2026-12-06 · 남은 빵 쓰임(나눔·빵 음료)을 할 일·질문·투표 예시에 넣음 / v1.7 · 2026-12-06 · 새 검수자 표대로 문구 78곳 고침(버튼은 명사, 묶음→목록, 대기·완료·수정 요청) / v1.6 · 2026-12-06 · 메뉴·제목을 한 단어로(할 일·콘텐츠·전략·정보·질문), 설명 문장 줄임 / v1.5 · 2026-12-06 · 전략를 질문 제목·정하면 좋은 점·지금 할 일·예시로, 빌드 인 퍼블릭 설명 추가 / v1.4 · 2026-12-06 · 대표님께 묻는 질문 18개로 다시: 브랜딩 결정마다 필요한 재료로 / v1.3 · 2026-12-06 · 화면 말 다듬기(흐름→묶음, 칸→항목, 안→제안, 기록 문장을 말하듯이) / v1.2 · 2026-12-06 · 자료 폴더 주소를 기본값으로 / v1.1 · 2026-12-06 · 들어올 때 이름만 적기(미리 넣은 역할 이름 없앰) / v1.0 · 기획안 v7: 할 일(흐름 6개) · 콘텐츠 · 전략 · 정보. 저장은 이 기기에만 -->
+<!-- v2.2 · 2026-12-11 · 첫 화면을 정보로, 빈 칸을 맨 위에 모음, 소식을 누르면 그 일로 감 / v2.1 · 2026-12-06 · 여럿이 함께 쓰기(Supabase에 값 하나씩 저장·지운 것은 표시만·옛 값 기록) / v2.0 · 2026-12-06 · UX 점검 반영(제미나이 검토 13건) / v1.9 · 2026-12-06 · 질문을 정보 화면으로 모음(기본 + 질문을 한 곳에서) / v1.8 · 2026-12-06 · 남은 빵 쓰임(나눔·빵 음료)을 할 일·질문·투표 예시에 넣음 / v1.7 · 2026-12-06 · 새 검수자 표대로 문구 78곳 고침(버튼은 명사, 묶음→목록, 대기·완료·수정 요청) / v1.6 · 2026-12-06 · 메뉴·제목을 한 단어로(할 일·콘텐츠·전략·정보·질문), 설명 문장 줄임 / v1.5 · 2026-12-06 · 전략를 질문 제목·정하면 좋은 점·지금 할 일·예시로, 빌드 인 퍼블릭 설명 추가 / v1.4 · 2026-12-06 · 대표님께 묻는 질문 18개로 다시: 브랜딩 결정마다 필요한 재료로 / v1.3 · 2026-12-06 · 화면 말 다듬기(흐름→묶음, 칸→항목, 안→제안, 기록 문장을 말하듯이) / v1.2 · 2026-12-06 · 자료 폴더 주소를 기본값으로 / v1.1 · 2026-12-06 · 들어올 때 이름만 적기(미리 넣은 역할 이름 없앰) / v1.0 · 기획안 v7: 할 일(흐름 6개) · 콘텐츠 · 전략 · 정보. 저장은 이 기기에만 -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -133,6 +133,9 @@ main { max-width: 1120px; margin: 0 auto; padding: 14px 12px 0; }
 .feed li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; padding: 10px 0; }
 .feed li + li { border-top: 1px solid var(--line); }
 .feed small { display: block; color: var(--muted); font-size: 12px; }
+.feed li.go { display: block; padding: 0; }
+.feed-go { display: grid; grid-template-columns: 28px 1fr auto; gap: 10px; align-items: center; width: 100%; min-height: 44px; padding: 10px 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.feed-go .arrow { color: var(--muted); font-size: 20px; }
 .av { width: 28px; height: 28px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 12px; font-weight: 700; color: #fff; flex: none; }
 
 /* 콘텐츠 흐름 */
@@ -272,10 +275,10 @@ dialog::backdrop { background: rgba(46,32,25,.45); }
 </main>
 
 <nav class="tabs" aria-label="메뉴">
+    <a href="#info" data-view="info"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M8.5 11h7M8.5 14.5h7M8.5 18h4"/></svg>정보<span class="badge" id="b-info" hidden></span></a>
     <a href="#now" data-view="now"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/><path d="M7.2 12h2.6M14.2 12h2.6"/></svg>할 일<span class="badge" id="b-now" hidden></span></a>
     <a href="#content" data-view="content"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 17.5h2"/></svg>콘텐츠<span class="badge" id="b-content" hidden></span></a>
     <a href="#decide" data-view="decide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h9a3 3 0 0 1 3 3V13a3 3 0 0 1-3 3H9l-4 3v-3a3 3 0 0 1-1-2.2V9.5a3 3 0 0 1 3-3"/><path d="M16 9h1.5a2.5 2.5 0 0 1 2.5 2.5v6.5l-3-2"/></svg>전략<span class="badge" id="b-decide" hidden></span></a>
-    <a href="#info" data-view="info"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M8.5 11h7M8.5 14.5h7M8.5 18h4"/></svg>정보<span class="badge" id="b-info" hidden></span></a>
 </nav>
 
 <dialog id="sheet" aria-labelledby="sheetTitle"><div class="sheet" id="sheetBody"></div></dialog>
@@ -716,7 +719,7 @@ function stepBody(f, st, inSheet) {
         acts.append(h('span', { class: 'spacer' }));
         if (s !== 'review') acts.append(h('button', { class: 'btn main', type: 'button', text: '완료', onclick: () => finish(f, st) }));
     } else if (mine(o.by)) acts.append(h('span', { class: 'spacer' }), h('button', { class: 'btn', type: 'button', text: '다시 열기', onclick: () => setStatus(st, 'todo', `「${st.title}」 다시 열었어요`) }));
-    if (o.bulk && !o.checked && s === 'done') acts.append(h('button', { class: 'btn ok', type: 'button', text: '세부 확인', onclick: () => { S.steps[st.id] = { ...o, checked: true }; commit(`「${st.title}」 세부 항목을 확인했어요`); } }));
+    if (o.bulk && !o.checked && s === 'done') acts.append(h('button', { class: 'btn ok', type: 'button', text: '세부 확인', onclick: () => { S.steps[st.id] = { ...o, checked: true }; commit(`「${st.title}」 세부 항목을 확인했어요`, st.id); } }));
     box.append(acts);
     return box;
 }
@@ -761,13 +764,13 @@ function finish(f, st) {
 // ─────────── 기타 ───────────
 function extrasCard() {
     if (P.hidden.extras) return null;
-    const c = h('section', { class: 'card' }, h('div', { class: 'row-between' }, h('h3', { text: '기타' }), h('button', { type: 'button', class: 'link', text: '+ 할 일', onclick: () => ask('무엇을 챙길까요?', '예) 중고 냉장고 팔기', (t) => { S.custom.extras.push({ id: uid(), text: t, by: P.me, at: Date.now() }); commit(`할 일 「${t}」 추가했어요`); }) })));
+    const c = h('section', { class: 'card' }, h('div', { class: 'row-between' }, h('h3', { text: '기타' }), h('button', { type: 'button', class: 'link', text: '+ 할 일', onclick: () => ask('무엇을 챙길까요?', '예) 중고 냉장고 팔기', (t) => { S.custom.extras.push({ id: uid(), text: t, by: P.me, at: Date.now() }); commit(`할 일 「${t}」 추가했어요`, 'extras'); }) })));
     if (!S.custom.extras.length) c.append(h('p', { class: 'muted small', text: '순서 없이 챙길 일을 여기에 적어요.' }));
     for (const x of S.custom.extras) {
         c.append(h('div', { class: 'row-between' },
-            h('button', { type: 'button', class: 'sub' + (x.done ? ' on' : ''), disabled: x.done && !mine(x.doneBy), onclick: () => { if (x.done && !mine(x.doneBy)) return; x.done = !x.done; x.doneBy = P.me; commit(x.done ? `「${x.text}」 완료했어요` : null); } },
+            h('button', { type: 'button', class: 'sub' + (x.done ? ' on' : ''), disabled: x.done && !mine(x.doneBy), onclick: () => { if (x.done && !mine(x.doneBy)) return; x.done = !x.done; x.doneBy = P.me; commit(x.done ? `「${x.text}」 완료했어요` : null, 'extras'); } },
                 h('span', { class: 'box' }), h('span', { class: 'txt' }, x.text, h('small', { text: x.done ? `${person(x.doneBy).name} 완료` : `${person(x.by).name}님이 추가` }))),
-            mine(x.by) ? h('button', { type: 'button', class: 'link small', text: '지우기', onclick: () => confirmBox('이 할 일을 지울까요?', () => { S.custom.extras = S.custom.extras.filter(y => y !== x); commit(`「${x.text}」 지웠어요`); }) }) : null));
+            mine(x.by) ? h('button', { type: 'button', class: 'link small', text: '지우기', onclick: () => confirmBox('이 할 일을 지울까요?', () => { S.custom.extras = S.custom.extras.filter(y => y !== x); commit(`「${x.text}」 지웠어요`, 'extras'); }) }) : null));
     }
     return c;
 }
@@ -786,8 +789,34 @@ function renderBoard(v, flows) {
 }
 function renderFeed(v) {
     const c = h('section', { class: 'card' }, h('h3', { text: '소식' }));
-    c.append(S.log.length ? h('ul', { class: 'feed' }, S.log.slice(0, 80).map(l => h('li', {}, av(l.by), h('div', {}, `${person(l.by).name}님이 ${l.text}`, h('small', { text: ago(l.at) + (isNew(l.at) && l.by !== P.me ? ' · 새' : '') }))))) : h('p', { class: 'muted', text: '아직 소식이 없어요.' }));
+    c.append(S.log.length ? h('ul', { class: 'feed' }, S.log.slice(0, 80).map(l => {
+        const body = [av(l.by), h('div', {}, `${person(l.by).name}님이 ${l.text}`, h('small', { text: ago(l.at) + (isNew(l.at) && l.by !== P.me ? ' · 새' : '') }))];
+        const goTo = refTarget(l);
+        return goTo ? h('li', { class: 'go' }, h('button', { type: 'button', class: 'feed-go', onclick: goTo }, body, h('span', { class: 'arrow', 'aria-hidden': 'true', text: '›' }))) : h('li', {}, body);
+    })) : h('p', { class: 'muted', text: '아직 소식이 없어요.' }));
     v.append(c);
+}
+
+// 소식을 누르면 그 일이 있는 곳을 연다. 지워진 단계처럼 갈 곳이 없으면 누를 수 없게 둔다
+function refTarget(l) {
+    // 예전 기록은 질문 답에 위치가 안 남아 있어 글로 알아본다
+    const r = l.ref || (l.text === '질문에 답했어요' ? 'q' : refFromTitle(l.text));
+    if (!r) return null;
+    if (r === 'q') return () => go('info', 'questions');
+    if (r === 'content') return () => go('content');
+    if (r === 'decide') return () => go('decide');
+    if (r === 'extras') return () => { P.mode = 'flow'; savePref(); go('now'); render(); };
+    if (r.startsWith('info:')) return () => go('info', 'f-' + r.slice(5));
+    const d = DECISIONS.find(x => r === 'd-' + x[0] || r === x[0]);
+    if (d) return () => { go('decide'); openDecision(d); };
+    for (const f of allFlows()) { const st = f.steps.find(x => x.id === r); if (st) return () => openStep(f, st); }
+    return null;
+}
+// 위치 없이 남은 예전 기록은 「단계 이름」으로 단계를 찾는다
+function refFromTitle(text) {
+    const t = (text.match(/「(.+?)」/) || [])[1];
+    for (const f of t ? allFlows() : []) { const st = f.steps.find(x => x.title === t); if (st) return st.id; }
+    return '';
 }
 
 // ─────────── 콘텐츠 ───────────
@@ -810,7 +839,7 @@ function renderContent() {
             h('div', { class: k === 'posted' && posted >= 2 ? 'full' : '' }, h('b', { text: k === 'posted' ? `${posted}/3` : k === 'react' ? items.filter(x => x.reaction).length : cnt(k) }), h('span', { text: n }))));
     const head = h('section', { class: 'card' }, pipe, h('div', { class: 'rules' },
         h('div', { text: '· 첫 3초엔 바뀌는 장면이나 질문 하나' }), h('div', { text: `· 본문과 위치 태그에 「${S.info.dong || '동네 이름'}」` }), h('div', { text: '· 누구 탓 대신 「이번에 배운 것」으로 말하기' }), h('div', { text: '· 일주일에 2~3개 올리면 충분해요' })),
-        h('div', { class: 'acts' }, h('button', { class: 'btn main', type: 'button', text: '+ 장면 추가', onclick: () => ask('무엇을 찍었나요?', '예) 타일 샘플 고르는 손', (t) => { S.shots.unshift({ id: uid(), week: viewWeek, text: t, by: P.me, at: Date.now(), stage: 'shot' }); commit(`장면 「${t}」 추가했어요`); }) }),
+        h('div', { class: 'acts' }, h('button', { class: 'btn main', type: 'button', text: '+ 장면 추가', onclick: () => ask('무엇을 찍었나요?', '예) 타일 샘플 고르는 손', (t) => { S.shots.unshift({ id: uid(), week: viewWeek, text: t, by: P.me, at: Date.now(), stage: 'shot' }); commit(`장면 「${t}」 추가했어요`, 'content'); }) }),
             S.info.drive ? h('a', { class: 'btn', href: S.info.drive, target: '_blank', rel: 'noopener', text: '원본 올리는 폴더' }) : null));
     const groups = [['shot', '찍은 장면', '올릴 장면을 눌러 종류를 골라요'], ['picked', '올릴 것', '직접 올리거나 편집을 부탁해요'], ['edit', '편집 부탁', '편집한 사람이 결과물 링크를 넘겨요'], ['posted', '올린 것', '반응을 한 줄 적어 두면 2주마다 같이 봐요']];
     const list = h('div', { class: 'stack' });
@@ -823,26 +852,26 @@ function renderContent() {
     const qk = viewWeek;
     const wq = h('section', { class: 'card' }, h('h3', { text: '이번 주 질문' }), h('p', { class: 'q', text: '이번 주에 예상과 다르게 된 일이 있나요?' }),
         ...(S.weekQ[qk] || []).map(a => answerEl(a, S.weekQ[qk], '이번 주 이야기')),
-        h('button', { class: 'btn', type: 'button', text: '답하기', style: 'margin-top:10px', onclick: () => ask('이번 주 이야기', '「준비하며 생긴 일」 콘텐츠로 올릴 수 있어요', (t) => { (S.weekQ[qk] = S.weekQ[qk] || []).push({ by: P.me, at: Date.now(), text: t }); commit('이번 주 질문에 답했어요'); }, true) }));
+        h('button', { class: 'btn', type: 'button', text: '답하기', style: 'margin-top:10px', onclick: () => ask('이번 주 이야기', '「준비하며 생긴 일」 콘텐츠로 올릴 수 있어요', (t) => { (S.weekQ[qk] = S.weekQ[qk] || []).push({ by: P.me, at: Date.now(), text: t }); commit('이번 주 질문에 답했어요', 'content'); }, true) }));
     v.append(h('div', { class: 'two' }, h('div', { class: 'stack' }, head, list), h('div', { class: 'stack' }, wq)));
 }
 function shotItem(x) {
     const acts = h('div', { class: 'acts' });
-    if (x.stage === 'shot') acts.append(...TRACKS.map(t => h('button', { class: 'btn', type: 'button', text: t, onclick: () => { x.track = t; x.stage = 'picked'; commit(`「${x.text}」 올릴 것으로 골랐어요(${t})`); } })));
-    if (x.stage === 'picked') acts.append(h('button', { class: 'btn', type: 'button', text: '편집 부탁', onclick: () => ask('어떻게 부탁할까요?', '예) 15초 릴스로, 자막은 짧게', (t) => { x.req = t; x.reqBy = P.me; x.stage = 'edit'; commit(`「${x.text}」 편집을 부탁했어요`); }, true) }),
+    if (x.stage === 'shot') acts.append(...TRACKS.map(t => h('button', { class: 'btn', type: 'button', text: t, onclick: () => { x.track = t; x.stage = 'picked'; commit(`「${x.text}」 올릴 것으로 골랐어요(${t})`, 'content'); } })));
+    if (x.stage === 'picked') acts.append(h('button', { class: 'btn', type: 'button', text: '편집 부탁', onclick: () => ask('어떻게 부탁할까요?', '예) 15초 릴스로, 자막은 짧게', (t) => { x.req = t; x.reqBy = P.me; x.stage = 'edit'; commit(`「${x.text}」 편집을 부탁했어요`, 'content'); }, true) }),
         h('button', { class: 'btn main', type: 'button', text: '올렸어요', onclick: () => postIt(x) }),
-        h('button', { class: 'link small', type: 'button', text: '되돌리기', onclick: () => { x.stage = 'shot'; delete x.track; commit(`「${x.text}」 찍은 장면으로 되돌렸어요`); } }));
+        h('button', { class: 'link small', type: 'button', text: '되돌리기', onclick: () => { x.stage = 'shot'; delete x.track; commit(`「${x.text}」 찍은 장면으로 되돌렸어요`, 'content'); } }));
     if (x.stage === 'edit') {
-        if (!mine(x.reqBy)) acts.append(h('button', { class: 'btn ok', type: 'button', text: '편집 완료', onclick: () => ask('결과물 링크', '없으면 비워 두세요', (t) => { x.result = fixUrl(t); x.stage = 'picked'; x.edited = true; commit(`「${x.text}」 편집을 끝냈어요`); }, false, { optional: true }) }));
-        else acts.append(h('span', { class: 'chip wait', text: '편집 중' }), h('button', { class: 'link small', type: 'button', text: '부탁 취소', onclick: () => { x.stage = 'picked'; delete x.req; delete x.reqBy; commit(`「${x.text}」 편집 부탁을 취소했어요`); } }));
+        if (!mine(x.reqBy)) acts.append(h('button', { class: 'btn ok', type: 'button', text: '편집 완료', onclick: () => ask('결과물 링크', '없으면 비워 두세요', (t) => { x.result = fixUrl(t); x.stage = 'picked'; x.edited = true; commit(`「${x.text}」 편집을 끝냈어요`, 'content'); }, false, { optional: true }) }));
+        else acts.append(h('span', { class: 'chip wait', text: '편집 중' }), h('button', { class: 'link small', type: 'button', text: '부탁 취소', onclick: () => { x.stage = 'picked'; delete x.req; delete x.reqBy; commit(`「${x.text}」 편집 부탁을 취소했어요`, 'content'); } }));
     }
-    if (x.stage === 'posted') acts.append(h('button', { class: 'btn', type: 'button', text: x.reaction ? '반응 수정' : '반응 한 줄', disabled: x.reaction && !mine(x.reactBy), onclick: () => ask('눈에 띈 반응', '예) 저장 40, 「언제 열어요?」 댓글 많음', (t) => { x.reaction = t; x.reactBy = P.me; commit('반응을 적었어요'); }, false, { value: x.reaction }) }));
+    if (x.stage === 'posted') acts.append(h('button', { class: 'btn', type: 'button', text: x.reaction ? '반응 수정' : '반응 한 줄', disabled: x.reaction && !mine(x.reactBy), onclick: () => ask('눈에 띈 반응', '예) 저장 40, 「언제 열어요?」 댓글 많음', (t) => { x.reaction = t; x.reactBy = P.me; commit('반응을 적었어요', 'content'); }, false, { value: x.reaction }) }));
     if (mine(x.by) && x.stage === 'shot') acts.append(h('button', { class: 'link small', type: 'button', text: '지우기', onclick: () => confirmBox('이 장면을 지울까요?', () => { S.shots = S.shots.filter(y => y !== x); commit(null); }) }));
     return h('div', { class: 'item' }, h('div', { class: 't', text: x.text }),
         h('div', { class: 'm', text: [x.track, `${person(x.by).name} · ${ago(x.at)}`, x.req && `부탁: ${x.req}`, x.edited && '편집 완료', x.reaction && `반응: ${x.reaction}`].filter(Boolean).join(' · ') }),
         safeLink(x.result, '편집본'), safeLink(x.link, '올린 글'), acts);
 }
-function postIt(x) { ask('올린 글 링크', '없으면 비워 두세요', (t) => { x.link = fixUrl(t); x.stage = 'posted'; x.postedBy = P.me; commit(`「${x.text}」 올렸어요`); }, false, { optional: true }); }
+function postIt(x) { ask('올린 글 링크', '없으면 비워 두세요', (t) => { x.link = fixUrl(t); x.stage = 'posted'; x.postedBy = P.me; commit(`「${x.text}」 올렸어요`, 'content'); }, false, { optional: true }); }
 // 휴대폰에서 주소를 손으로 적으면 https://를 빼먹기 쉬워 붙여 준다
 const fixUrl = (t) => t && !/^https:\/\//.test(t) ? 'https://' + t.replace(/^http:\/\//, '') : t;
 const safeLink = (u, label) => /^https:\/\//.test(u || '') ? h('div', { class: 'm' }, `${label}: `, h('a', { href: u, target: '_blank', rel: 'noopener', text: u })) : null;
@@ -887,7 +916,7 @@ function renderDecide() {
         if (!list.length) return;
         const unlocked = decUnlocked(list[0]);
         left.append(h('div', { class: 'phase-head' }, h('h3', { text: ph }), unlocked ? h('span', { class: 'muted small', text: `${list.filter(d => decStage(d[0]) === 2).length}/${list.length} 확정` }) :
-            h('button', { type: 'button', class: 'link small', text: '앞 단계를 정하면 열려요 · 먼저 열기', onclick: () => { S.dec['phase' + i] = true; commit(`「${ph}」 항목을 먼저 열었어요`); } })));
+            h('button', { type: 'button', class: 'link small', text: '앞 단계를 정하면 열려요 · 먼저 열기', onclick: () => { S.dec['phase' + i] = true; commit(`「${ph}」 항목을 먼저 열었어요`, 'decide'); } })));
         for (const d of list) {
             const st = decStage(d[0]);
             left.append(h('button', { type: 'button', class: 'card dec' + (unlocked ? '' : ' locked'), onclick: () => unlocked ? openDecision(d) : toast('앞 단계를 정하면 열려요. 「먼저 열기」로 바로 열 수 있어요') },
@@ -922,7 +951,7 @@ function dropWithUndo(list, item) {
     list.splice(i, 1); commit(null);
     toast('지웠어요', () => { list.splice(i, 0, item); commit(null); });
 }
-function answerQ(i, after) { ask(QUESTIONS[i][1], `예시) ${QUESTIONS[i][3]}`, (t) => { (S.answers[i] = S.answers[i] || []).push({ by: P.me, at: Date.now(), text: t }); commit('질문에 답했어요'); if (after) after(); }, true); }
+function answerQ(i, after) { ask(QUESTIONS[i][1], `예시) ${QUESTIONS[i][3]}`, (t) => { (S.answers[i] = S.answers[i] || []).push({ by: P.me, at: Date.now(), text: t }); commit('질문에 답했어요', 'q'); if (after) after(); }, true); }
 function openDecision(d) {
     const id = d[0], ds = dstate(id), st = decStage(id);
     const reopen = () => openDecision(d);
@@ -936,12 +965,12 @@ function openDecision(d) {
     const step2 = h('div', { class: 'sec' }, h('span', { class: 'label', text: '② 후보' }),
         h('div', { class: 'howto' }, h('div', { text: d[6] }), h('div', { class: 'ex' }, h('div', { class: 'label', text: '예시' }), h('div', { style: 'white-space:pre-wrap', text: fill(d[7]) }))),
         ...ds.props.map(p => h('div', { class: 'prop' }, p.text, h('small', {}, `${person(p.by).name} · ${ago(p.at)}`, mine(p.by) && !ds.final ? h('button', { type: 'button', class: 'link small', style: 'margin-left:8px', text: '지우기', onclick: () => dropWithUndo(ds.props, p) }) : null))),
-        ds.final ? null : h('button', { type: 'button', class: 'link', text: '+ 후보 추가', onclick: () => ask('후보 추가', d[6], (t) => { ds.props.push({ id: uid(), by: P.me, at: Date.now(), text: t }); S.dec[id] = ds; commit(`「${d[3]}」 후보를 올렸어요`); reopen(); }, true) }),
+        ds.final ? null : h('button', { type: 'button', class: 'link', text: '+ 후보 추가', onclick: () => ask('후보 추가', d[6], (t) => { ds.props.push({ id: uid(), by: P.me, at: Date.now(), text: t }); S.dec[id] = ds; commit(`「${d[3]}」 후보를 올렸어요`, 'd-' + id); reopen(); }, true) }),
         h('div', { style: 'margin-top:10px' }, h('span', { class: 'label', text: '댓글' }), commentsBox('d-' + id, reopen)));
     const step3 = h('div', { class: 'sec' }, h('span', { class: 'label', text: '③ 확정' }),
-        ds.final ? h('div', {}, h('div', { class: 'final', text: ds.final }), h('p', { class: 'muted small', text: `${likeIds.map(x => person(x).name).join(', ')} 좋아요 · ${ago(ds.finalAt)}` }), h('button', { type: 'button', class: 'btn', text: '다시 정하기', onclick: () => { ds.history.push({ text: ds.final, at: ds.finalAt }); ds.final = ''; ds.likes = {}; S.dec[id] = ds; commit(`「${d[3]}」 다시 정하기로 했어요`); reopen(); } })) :
+        ds.final ? h('div', {}, h('div', { class: 'final', text: ds.final }), h('p', { class: 'muted small', text: `${likeIds.map(x => person(x).name).join(', ')} 좋아요 · ${ago(ds.finalAt)}` }), h('button', { type: 'button', class: 'btn', text: '다시 정하기', onclick: () => { ds.history.push({ text: ds.final, at: ds.finalAt }); ds.final = ''; ds.likes = {}; S.dec[id] = ds; commit(`「${d[3]}」 다시 정하기로 했어요`, 'd-' + id); reopen(); } })) :
         h('div', {}, ds.draft ? h('div', { class: 'final', text: ds.draft }) : h('p', { class: 'muted small', text: '고른 후보를 최종안으로 적고, 두 사람이 좋아요를 누르면 확정돼요.' }),
-            h('div', { class: 'acts' }, h('button', { class: 'btn', type: 'button', text: ds.draft ? '최종안 수정' : '최종안 적기', disabled: ds.draft && !mine(ds.draftBy), onclick: () => ask('최종안', '후보와 댓글을 모아 적어요', (t) => { ds.draft = t; ds.draftBy = P.me; ds.likes = {}; S.dec[id] = ds; commit(`「${d[3]}」 최종안을 적었어요`); reopen(); }, true, { value: ds.draft }) }),
+            h('div', { class: 'acts' }, h('button', { class: 'btn', type: 'button', text: ds.draft ? '최종안 수정' : '최종안 적기', disabled: ds.draft && !mine(ds.draftBy), onclick: () => ask('최종안', '후보와 댓글을 모아 적어요', (t) => { ds.draft = t; ds.draftBy = P.me; ds.likes = {}; S.dec[id] = ds; commit(`「${d[3]}」 최종안을 적었어요`, 'd-' + id); reopen(); }, true, { value: ds.draft }) }),
                 ds.draft ? h('button', { class: 'btn ok', type: 'button', text: ds.likes[P.me] ? '좋아요 취소' : `좋아요 (${likeIds.length}/2)`, onclick: () => like(d, ds) }) : null)));
     sheet(h('h3', { id: 'sheetTitle', text: d[4] }), h('p', { class: 'muted small', text: `${d[1]} · 정하면 ${d[5]}` }), decSteps(st), step1, step2, step3,
         ds.history.length ? h('div', { class: 'sec' }, h('span', { class: 'label', text: '전에 정했던 것' }), ds.history.map(x => h('p', { class: 'muted small', text: `${x.text} (${ago(x.at)})` }))) : null,
@@ -951,7 +980,7 @@ function openDecision(d) {
 function like(d, ds) {
     ds.likes = { ...ds.likes }; if (ds.likes[P.me]) delete ds.likes[P.me]; else ds.likes[P.me] = true;
     if (Object.keys(ds.likes).length >= 2) { ds.final = ds.draft; ds.finalAt = Date.now(); ds.draft = ''; toast(`「${d[3]}」 확정했어요`); }
-    S.dec[d[0]] = ds; commit(ds.final ? `「${d[3]}」 확정했어요` : `「${d[3]}」 좋아요를 눌렀어요`); openDecision(d);
+    S.dec[d[0]] = ds; commit(ds.final ? `「${d[3]}」 확정했어요` : `「${d[3]}」 좋아요를 눌렀어요`, 'd-' + d[0]); openDecision(d);
 }
 // 정한 내용이 할 일 쪽에 보이는 곳
 const decided = (id) => (S.dec[id] || {}).final || '';
@@ -962,7 +991,7 @@ function renderInfo() {
     const empty = INFO.filter(f => !S.info[f[0]]).length;
     const unanswered = QUESTIONS.filter((q, i) => !(S.answers[i] || []).length).length;
     v.append(h('div', { class: 'title' }, h('h2', { text: '정보' }), h('p', { text: `기본 ${INFO.length - empty}/${INFO.length} · 질문 ${QUESTIONS.length - unanswered}/${QUESTIONS.length}` })));
-    v.append(h('p', { class: 'lead', text: '아는 것만 적어요. 자동 저장돼요.' }));
+    v.append(h('p', { class: 'lead', text: '빈 칸부터 아는 것만 적어요. 자동 저장돼요.' }));
     const card = h('section', { class: 'card' });
     const dateIds = ['consStart', 'consEnd', 'equip', 'preopen', 'open'];
     const fieldEl = ([id, label, hint, type]) => {
@@ -977,7 +1006,7 @@ function renderInfo() {
             S.info[id] = inp.value; S.infoBy[id] = { by: P.me, at: Date.now() };
             // 같은 사람이 같은 칸을 10분 안에 다시 쓰면 소식을 새로 쌓지 않고 시간만 바꾼다
             const top = S.log[0], text = `「${label}」 적었어요`;
-            if (top && top.by === P.me && top.text === text && Date.now() - top.at < 10 * 60e3) top.at = Date.now(); else log(text);
+            if (top && top.by === P.me && top.text === text && Date.now() - top.at < 10 * 60e3) top.at = Date.now(); else log(text, 'info:' + id);
             save();
             saved.textContent = '저장됨'; renderHead(); renderBadges();
         };
@@ -985,16 +1014,28 @@ function renderInfo() {
         inp.addEventListener('blur', write);
         return h('div', { class: 'field' }, h('label', { for: 'f-' + id, text: label }), hint ? h('p', { class: 'hint', text: hint }) : null, inp, saved);
     };
-    card.append(...INFO.slice(0, 3).map(fieldEl));
-    card.append(h('div', { class: 'dates' }, ...INFO.filter(f => dateIds.includes(f[0])).map(fieldEl)));
-    const ap = h('input', { type: 'checkbox', id: 'approx' }); ap.checked = !!S.approx;
-    ap.onchange = () => { S.approx = ap.checked; commit(ap.checked ? '날짜를 대략으로 표시했어요' : '날짜를 확정으로 바꿨어요'); };
-    card.append(h('label', { class: 'check-inline', for: 'approx' }, ap, '날짜는 아직 대략이에요'));
-    card.append(...INFO.slice(8).map(fieldEl));
+    // 빈 칸을 위로 모은다. 순서는 화면을 열 때 한 번만 정해서, 적는 도중에 칸이 움직이지 않게 한다
+    infoEmpty ??= new Set(INFO.filter(f => !S.info[f[0]]).map(f => f[0]));
+    let apDone = false;
+    const fillBox = (box, fields) => {
+        box.append(...fields.filter(f => !dateIds.includes(f[0])).map(fieldEl));
+        const dates = fields.filter(f => dateIds.includes(f[0]));
+        if (!dates.length) return;
+        box.append(h('div', { class: 'dates' }, ...dates.map(fieldEl)));
+        if (apDone) return;
+        apDone = true;
+        const ap = h('input', { type: 'checkbox', id: 'approx' }); ap.checked = !!S.approx;
+        ap.onchange = () => { S.approx = ap.checked; commit(ap.checked ? '날짜를 대략으로 표시했어요' : '날짜를 확정으로 바꿨어요', 'info:preopen'); };
+        box.append(h('label', { class: 'check-inline', for: 'approx' }, ap, '날짜는 아직 대략이에요'));
+    };
+    const todo = INFO.filter(f => infoEmpty.has(f[0])), done = INFO.filter(f => !infoEmpty.has(f[0]));
+    if (todo.length) { card.append(h('h3', { text: `빈 칸 ${todo.length}개` })); fillBox(card, todo); }
+    const doneCard = h('section', { class: 'card' }, h('h3', { text: '적은 것' }));
+    if (done.length) fillBox(doneCard, done);
     const people = h('section', { class: 'card' }, h('h3', { text: '멤버' }), h('p', { class: 'muted small', text: '체크·댓글·글에 이 이름이 붙어요. 내가 쓴 것만 고치고 지울 수 있어요.' }),
         h('div', { class: 'people', style: 'margin-top:10px' }, S.people.map(p => h('span', { class: 'person' }, av(p.id), p.name + (p.id === P.me ? ' (나)' : '')))),
         h('div', { class: 'chips' }, h('button', { type: 'button', class: 'link', text: '내 이름 수정', onclick: renameMe }), h('button', { type: 'button', class: 'link', style: 'margin-left:12px', text: '다른 이름으로', onclick: () => onboard(0) })));
-    v.append(h('div', { class: 'two' }, h('div', { class: 'stack' }, card), h('div', { class: 'stack' }, questionsCard(), people)));
+    v.append(h('div', { class: 'two' }, h('div', { class: 'stack' }, todo.length ? card : null, done.length ? doneCard : null), h('div', { class: 'stack' }, questionsCard(), people)));
 }
 
 function renameMe() {
@@ -1069,7 +1110,7 @@ function openStep(f, st, focusComment) {
     f = allFlows().find(x => x.id === f.id); st = f && f.steps.find(x => x.id === st.id);
     if (!st) { $('#sheet').close(); return; }
     sheet(h('p', { class: 'muted small', text: f.name }), h('h3', { id: 'sheetTitle', text: st.title }), stepper(f, curStep(f)), h('div', { class: 'sec' }, stepBody(f, st, true)),
-        h('div', { class: 'sec' }, h('span', { class: 'label', text: '기한 바꾸기' }), (() => { const i = h('input', { type: 'date', 'aria-label': '기한' }); i.value = ss(st.id).date || ''; i.onchange = () => { S.steps[st.id] = { ...ss(st.id), date: i.value }; commit(`「${st.title}」 기한을 바꿨어요`); }; return i; })()),
+        h('div', { class: 'sec' }, h('span', { class: 'label', text: '기한 바꾸기' }), (() => { const i = h('input', { type: 'date', 'aria-label': '기한' }); i.value = ss(st.id).date || ''; i.onchange = () => { S.steps[st.id] = { ...ss(st.id), date: i.value }; commit(`「${st.title}」 기한을 바꿨어요`, st.id); }; return i; })()),
         h('div', { class: 'sec' }, h('span', { class: 'label', text: '댓글·링크' }), commentsBox(st.id, () => openStep(f, st))),
         h('div', { class: 'acts' }, !finished(st) ? h('button', { class: 'btn', type: 'button', text: '해당 없음으로 표시', onclick: () => { $('#sheet').close(); setStatus(st, 'na', `「${st.title}」 해당 없음으로 표시했어요`); } }) : null,
             mine(st.by) ? h('button', { class: 'btn', type: 'button', text: '이 단계 지우기', onclick: () => confirmBox('이 단계를 지울까요?', () => { S.custom.steps[f.id] = (S.custom.steps[f.id] || []).filter(x => x.id !== st.id); commit(`「${st.title}」 단계를 지웠어요`); }) }) : null,
@@ -1077,7 +1118,7 @@ function openStep(f, st, focusComment) {
     if (focusComment) setTimeout(() => $('#sheetBody textarea')?.focus(), 80);
     sheetRefresh = () => openStep(f, st);
 }
-function addSub(st) { ask('어떤 항목을 추가할까요?', '예) 간판 업체 견적 2곳 비교', (t) => { (S.custom.subs[st.id] = S.custom.subs[st.id] || []).push({ id: uid(), text: t, by: P.me }); commit(`「${st.title}」에 항목을 추가했어요`); }); }
+function addSub(st) { ask('어떤 항목을 추가할까요?', '예) 간판 업체 견적 2곳 비교', (t) => { (S.custom.subs[st.id] = S.custom.subs[st.id] || []).push({ id: uid(), text: t, by: P.me }); commit(`「${st.title}」에 항목을 추가했어요`, st.id); }); }
 function addStep(f) { ask(`「${f.name}」에 단계 추가`, '맨 뒤에 붙어요', (t) => { (S.custom.steps[f.id] = S.custom.steps[f.id] || []).push({ id: uid(), title: t, by: P.me }); commit(`「${f.name}」에 「${t}」 단계를 추가했어요`); }); }
 function addFlow() { ask('새 목록 이름', '예) 중고 집기 팔기, 간판 업체 고르기', (t) => { const id = 'u' + uid(); S.custom.flows.push({ id, name: t, by: P.me }); (S.custom.steps[id] = []).push({ id: uid(), title: '첫 단계', by: P.me }); P.open[id] = true; savePref(); commit(`「${t}」 목록을 만들었어요`); }); }
 
@@ -1157,7 +1198,9 @@ document.addEventListener('click', (e) => { if (!$('#pop').hidden && !e.composed
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('#pop').hidden = true; });
 
 // ─────────── 화면 전환 ───────────
-let current = 'now';
+let current = 'info';
+// 화면을 열 때마다 빈 칸 순서를 다시 정한다
+let infoEmpty = null;
 function go(view, anchor) {
     current = view; if (location.hash !== '#' + view) history.pushState(null, '', '#' + view);
     show();
@@ -1166,11 +1209,11 @@ function go(view, anchor) {
 function show() {
     document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'view-' + current));
     document.querySelectorAll('nav.tabs a').forEach(a => a.dataset.view === current ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-    if (current === 'info') renderInfo();
+    if (current === 'info') { infoEmpty = null; renderInfo(); }
     window.scrollTo({ top: 0 });
 }
 document.querySelectorAll('nav.tabs a').forEach(a => a.addEventListener('click', (e) => { e.preventDefault(); if (a.dataset.view === 'now' && current === 'now') { P.mode = 'flow'; savePref(); render(); } go(a.dataset.view); }));
-window.addEventListener('popstate', () => { current = (location.hash.slice(1) || 'now'); show(); });
+window.addEventListener('popstate', () => { current = (location.hash.slice(1) || 'info'); show(); });
 
 function renderBadges() {
     const set = (id, n) => { const b = $(id); b.hidden = !n; b.textContent = n; };
@@ -1186,10 +1229,10 @@ function render() {
     refreshSheet();
 }
 
-current = ['now', 'content', 'decide', 'info'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'now';
+current = ['now', 'content', 'decide', 'info'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'info';
 render(); show();
 // 처음 들어올 때는 서버 내용을 받은 뒤에 이름을 묻는다(같은 이름을 알아보려고)
-tick().finally(() => { P.lastSeen = Date.now(); savePref(); if (!P.me || !P.onboarded) onboard(P.me ? 1 : 0); });
+tick().finally(() => { if (current === 'info' && !typing()) { infoEmpty = null; renderInfo(); } P.lastSeen = Date.now(); savePref(); if (!P.me || !P.onboarded) onboard(P.me ? 1 : 0); });
 </script>
 </body>
 </html>
