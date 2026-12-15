@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- v3.0 · 2026-12-15 · 리뷰 반영: 기준서 제안·후보 칸에 「맞아요」(매장 쪽이 눌러야 정해짐)·「매장 확인할 것만」 보기·남은 수 하나로, 로고는 기준서 A-02 한 곳에서 고름(칸별 로고 카드·옛 질문 2개·정보 대표 빵 칸 뺌), 할 일 로고·색·글꼴 체크는 브랜드에서 고른 것으로, 후보에 「이 후보로」, 소식 겹침 줄임, 알림 띠가 브랜드로 감 / v2.9 · 2026-12-15 · 「색·글꼴 고르기」를 기준서 A-05 안으로 옮기고, 옛 색·AI 시안 그림을 기준서에서 뺌(서버) / v2.8 · 2026-12-15 · 브랜드 화면에 「색·글꼴 후보 비교」 카드(펼치면 색 조합 6·포장·앞치마·메뉴판 그림·글꼴 11종 비교·고른 것 적기, 내용은 서버 assets.cfpick) / v2.7 · 2026-12-15 · 브랜드 화면 맨 위에 실무용 브랜드 기준서(로고·색·글꼴·그래픽·적용물·담당)와 그 자리에서 적는 빈칸 / v2.6 · 2026-12-15 · 브랜드 화면을 평생·몇 년·오픈 때만·과정 공개 네 층으로 나눔, 「가게 이야기」「오픈 때 쓸 말」 칸 추가 / v2.5 · 2026-12-15 · 「브랜드」 화면(브랜드 기준서: 전략 10칸을 한 장으로, 로고·색 견본), 질문을 브랜드 기준 칸 위주로 다시 짜고 고르기 버튼 추가, 답을 질문 번호 대신 이름으로 저장 / v2.4 · 2026-12-11 · 페이지 안 알림 띠(서버 notice, 사람마다 한 번) / v2.3 · 2026-12-11 · 정보 화면 맨 위에 진행 카드(할 일·전략·질문·업로드 숫자, 최근 소식 3개) / v2.2 · 2026-12-11 · 첫 화면을 정보로, 빈 칸을 맨 위에 모음, 소식을 누르면 그 일로 감 / v2.1 · 2026-12-06 · 여럿이 함께 쓰기(Supabase에 값 하나씩 저장·지운 것은 표시만·옛 값 기록) / v2.0 · 2026-12-06 · UX 점검 반영(제미나이 검토 13건) / v1.9 · 2026-12-06 · 질문을 정보 화면으로 모음(기본 + 질문을 한 곳에서) / v1.8 · 2026-12-06 · 남은 빵 쓰임(나눔·빵 음료)을 할 일·질문·투표 예시에 넣음 / v1.7 · 2026-12-06 · 새 검수자 표대로 문구 78곳 고침(버튼은 명사, 묶음→목록, 대기·완료·수정 요청) / v1.6 · 2026-12-06 · 메뉴·제목을 한 단어로(할 일·콘텐츠·전략·정보·질문), 설명 문장 줄임 / v1.5 · 2026-12-06 · 전략를 질문 제목·정하면 좋은 점·지금 할 일·예시로, 빌드 인 퍼블릭 설명 추가 / v1.4 · 2026-12-06 · 대표님께 묻는 질문 18개로 다시: 브랜딩 결정마다 필요한 재료로 / v1.3 · 2026-12-06 · 화면 말 다듬기(흐름→묶음, 칸→항목, 안→제안, 기록 문장을 말하듯이) / v1.2 · 2026-12-06 · 자료 폴더 주소를 기본값으로 / v1.1 · 2026-12-06 · 들어올 때 이름만 적기(미리 넣은 역할 이름 없앰) / v1.0 · 기획안 v7: 할 일(흐름 6개) · 콘텐츠 · 전략 · 정보. 저장은 이 기기에만 -->
+<!-- v3.1 · 2026-12-15 · 그리드 정리(참고 릴스: 정보는 묶고, 같은 성격은 같은 모양, 한 줄 글은 왼쪽 위에): 글 왼쪽 끝을 카드 글과 한 줄로, 머리 숫자 셋을 같은 모양으로, 할 일 요약 숫자를 정보 화면과 같은 말로, 기준서 상태 표시를 항목 이름 밑으로, 글 폭 40em, 글자 크기 단계 정리 / v3.0 · 2026-12-15 · 리뷰 반영: 기준서 제안·후보 칸에 「맞아요」(매장 쪽이 눌러야 정해짐)·「매장 확인할 것만」 보기·남은 수 하나로, 로고는 기준서 A-02 한 곳에서 고름(칸별 로고 카드·옛 질문 2개·정보 대표 빵 칸 뺌), 할 일 로고·색·글꼴 체크는 브랜드에서 고른 것으로, 후보에 「이 후보로」, 소식 겹침 줄임, 알림 띠가 브랜드로 감 / v2.9 · 2026-12-15 · 「색·글꼴 고르기」를 기준서 A-05 안으로 옮기고, 옛 색·AI 시안 그림을 기준서에서 뺌(서버) / v2.8 · 2026-12-15 · 브랜드 화면에 「색·글꼴 후보 비교」 카드(펼치면 색 조합 6·포장·앞치마·메뉴판 그림·글꼴 11종 비교·고른 것 적기, 내용은 서버 assets.cfpick) / v2.7 · 2026-12-15 · 브랜드 화면 맨 위에 실무용 브랜드 기준서(로고·색·글꼴·그래픽·적용물·담당)와 그 자리에서 적는 빈칸 / v2.6 · 2026-12-15 · 브랜드 화면을 평생·몇 년·오픈 때만·과정 공개 네 층으로 나눔, 「가게 이야기」「오픈 때 쓸 말」 칸 추가 / v2.5 · 2026-12-15 · 「브랜드」 화면(브랜드 기준서: 전략 10칸을 한 장으로, 로고·색 견본), 질문을 브랜드 기준 칸 위주로 다시 짜고 고르기 버튼 추가, 답을 질문 번호 대신 이름으로 저장 / v2.4 · 2026-12-11 · 페이지 안 알림 띠(서버 notice, 사람마다 한 번) / v2.3 · 2026-12-11 · 정보 화면 맨 위에 진행 카드(할 일·전략·질문·업로드 숫자, 최근 소식 3개) / v2.2 · 2026-12-11 · 첫 화면을 정보로, 빈 칸을 맨 위에 모음, 소식을 누르면 그 일로 감 / v2.1 · 2026-12-06 · 여럿이 함께 쓰기(Supabase에 값 하나씩 저장·지운 것은 표시만·옛 값 기록) / v2.0 · 2026-12-06 · UX 점검 반영(제미나이 검토 13건) / v1.9 · 2026-12-06 · 질문을 정보 화면으로 모음(기본 + 질문을 한 곳에서) / v1.8 · 2026-12-06 · 남은 빵 쓰임(나눔·빵 음료)을 할 일·질문·투표 예시에 넣음 / v1.7 · 2026-12-06 · 새 검수자 표대로 문구 78곳 고침(버튼은 명사, 묶음→목록, 대기·완료·수정 요청) / v1.6 · 2026-12-06 · 메뉴·제목을 한 단어로(할 일·콘텐츠·전략·정보·질문), 설명 문장 줄임 / v1.5 · 2026-12-06 · 전략를 질문 제목·정하면 좋은 점·지금 할 일·예시로, 빌드 인 퍼블릭 설명 추가 / v1.4 · 2026-12-06 · 대표님께 묻는 질문 18개로 다시: 브랜딩 결정마다 필요한 재료로 / v1.3 · 2026-12-06 · 화면 말 다듬기(흐름→묶음, 칸→항목, 안→제안, 기록 문장을 말하듯이) / v1.2 · 2026-12-06 · 자료 폴더 주소를 기본값으로 / v1.1 · 2026-12-06 · 들어올 때 이름만 적기(미리 넣은 역할 이름 없앰) / v1.0 · 기획안 v7: 할 일(흐름 6개) · 콘텐츠 · 전략 · 정보. 저장은 이 기기에만 -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -16,6 +16,10 @@
     --cream-text: #F7EFE3; --chip: #F3EEE6; --chip-ink: #5B4A3D;
     --wait: #8A5A12; --wait-bg: #FBF1DE; --ok: #3F7652; --ok-bg: #E5F0E8; --late: #B23E28;
     --nav-h: 66px;
+    /* 그리드: 바깥 여백 + 카드 안쪽 여백 = 모든 글의 왼쪽 끝. 머리·알림·제목도 이 선에 맞춘다 */
+    --gut: 12px; --pad: 18px; --measure: 40em;
+    /* 글자 크기는 다섯 단계만 쓴다: 꼬리표 12 · 보조 14 · 본문 16 · 카드 제목 18 · 화면 제목 22 */
+    --t-xs: 12px; --t-sm: 14px; --t-md: 16px; --t-lg: 18px; --t-xl: 22px;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -29,36 +33,40 @@ ol, ul { list-style: none; margin: 0; padding: 0; }
 .serif { font-family: 'Gowun Batang', serif; }
 
 /* 머리 */
-.head { color: var(--cream-text); border-radius: 0 0 28px 28px; padding: 18px 20px 20px; position: relative;
+.head { color: var(--cream-text); border-radius: 0 0 28px 28px; padding: 18px calc(var(--gut) + var(--pad)) 20px; position: relative;
     background: radial-gradient(circle at 20% 30%, rgba(255,255,255,.05) 0 1px, transparent 1.5px) 0 0 / 7px 7px,
         radial-gradient(circle at 70% 60%, rgba(0,0,0,.18) 0 1px, transparent 1.5px) 0 0 / 9px 9px,
         linear-gradient(160deg, var(--rye2), var(--rye)); }
 .head .row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
 .store { margin: 0; font-family: 'Gowun Batang', serif; font-size: 25px; font-weight: 700; line-height: 1.3; }
-.meta { margin-top: 6px; color: #D9C6AE; font-size: 14px; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.meta { margin-top: 6px; color: #D9C6AE; font-size: var(--t-sm); display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; }
 .meta b { color: #F2C66D; }
-.meta button { display: inline-flex; align-items: center; min-height: 44px; color: #F2C66D; text-decoration: underline; text-underline-offset: 3px; font-size: 14px; }
+.meta > * { display: inline-flex; align-items: center; min-height: 28px; gap: 4px; }
+.meta button { min-height: 44px; margin: -8px 0; color: inherit; font-size: inherit; }
+.meta button::after { content: '›'; color: #F2C66D; }
 .tools { display: flex; gap: 6px; flex: none; }
 .tool { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16); border-radius: 12px; padding: 8px 11px; font-size: 13.5px; font-weight: 600; color: var(--cream-text); }
 .me { display: inline-flex; align-items: center; gap: 6px; }
 .bar { margin-top: 16px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.12); overflow: hidden; }
 .bar i { display: block; height: 100%; background: #E2B04A; transition: width .6s ease; }
 
-main { max-width: 1120px; margin: 0 auto; padding: 14px 12px 0; }
+main { max-width: 1120px; margin: 0 auto; padding: 14px var(--gut) 0; }
 .view { display: none; }
 .view.on { display: block; }
-.title { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 8px 6px 12px; }
-.title h2 { margin: 0; font-size: 21px; font-weight: 750; letter-spacing: -0.02em; }
-.title p { margin: 0; color: var(--muted); font-size: 14px; }
-.lead { margin: -4px 6px 14px; color: var(--muted); font-size: 14.5px; }
+.title { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 8px var(--pad) 12px; }
+.title h2 { margin: 0; font-size: var(--t-xl); font-weight: 750; letter-spacing: -0.02em; }
+.title p { margin: 0; color: var(--muted); font-size: var(--t-sm); }
+.lead { margin: -4px var(--pad) 14px; color: var(--muted); font-size: var(--t-sm); max-width: var(--measure); }
 .stack { display: grid; gap: 12px; }
 /* 단계 줄이 가로로 스크롤될 때 카드까지 넓어지지 않게 */
 .stack > *, .two > * { min-width: 0; }
-.card { background: var(--card); border-radius: 20px; padding: 18px; box-shadow: 0 1px 0 var(--line); }
-.card h3 { margin: 0; font-size: 17px; font-weight: 750; }
+.card { background: var(--card); border-radius: 20px; padding: var(--pad); box-shadow: 0 1px 0 var(--line); }
+.card h3 { margin: 0; font-size: var(--t-lg); font-weight: 750; }
 .row-between { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .muted { color: var(--muted); }
-.small { font-size: 13px; }
+.small { font-size: var(--t-sm); }
+/* 긴 글은 폭을 맞춰 끊는다(칸을 꽉 채우지 않음) */
+.card p, .answer, .prop, .bsec .body, .grow .gv > div { max-width: var(--measure); }
 
 /* 버튼 */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 12px; padding: 10px 14px; font-weight: 700; font-size: 14.5px; background: var(--chip); color: var(--chip-ink); white-space: nowrap; }
@@ -74,7 +82,7 @@ main { max-width: 1120px; margin: 0 auto; padding: 14px 12px 0; }
 .chip.ok { background: var(--ok-bg); color: var(--ok); }
 .chip.late { background: #F8E3DE; color: var(--late); }
 .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.seg { display: flex; gap: 6px; overflow-x: auto; padding: 0 6px 12px; scrollbar-width: none; }
+.seg { display: flex; gap: 6px; overflow-x: auto; padding: 0 0 12px; scrollbar-width: none; }
 .seg button { flex: none; border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 650; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
 .seg button[aria-pressed="true"] { background: var(--rye); color: var(--cream-text); box-shadow: none; }
 
@@ -119,9 +127,9 @@ main { max-width: 1120px; margin: 0 auto; padding: 14px 12px 0; }
 .mini i { width: 7px; height: 7px; border-radius: 50%; background: var(--wheat-line); display: block; }
 .mini i.done { background: var(--wheat); }
 .strip { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-.strip button { flex: 1 1 140px; text-align: left; background: var(--card); border-radius: 16px; padding: 12px 14px; box-shadow: 0 1px 0 var(--line); }
-.strip b { display: block; font-size: 20px; }
-.strip span { font-size: 13px; color: var(--muted); }
+.strip button { flex: 1 1 140px; text-align: left; background: var(--card); border-radius: 16px; padding: 12px var(--pad); box-shadow: 0 1px 0 var(--line); }
+.strip b { display: block; font-size: var(--t-lg); }
+.strip span { font-size: var(--t-xs); color: var(--muted); }
 
 /* 보드 */
 .board { display: grid; gap: 12px; }
@@ -139,8 +147,8 @@ main { max-width: 1120px; margin: 0 auto; padding: 14px 12px 0; }
 .feed small.fresh { color: var(--rye); font-weight: 650; }
 .progress { margin-bottom: 16px; }
 .progress .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0 2px; }
-.progress .tiles button { background: var(--bg); border-radius: 12px; padding: 8px 4px; text-align: center; min-height: 44px; }
-.progress .tiles b { display: block; font-size: 17px; }
+.progress .tiles button { background: var(--bg); border-radius: 12px; padding: 8px 10px; text-align: left; min-height: 44px; }
+.progress .tiles b { display: block; font-size: var(--t-lg); }
 .progress .tiles span { font-size: 12px; color: var(--muted); }
 .av { width: 28px; height: 28px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 12px; font-weight: 700; color: #fff; flex: none; }
 
@@ -174,17 +182,17 @@ main { max-width: 1120px; margin: 0 auto; padding: 14px 12px 0; }
 .bsec { display: block; width: 100%; text-align: left; }
 .bsec .body { margin-top: 8px; white-space: pre-wrap; font-size: 15px; }
 .bsec .body + .body { border-top: 1px dashed var(--line); padding-top: 8px; }
-.layer { margin: 22px 0 8px; } .layer h3 { margin: 0; } .layer p { margin: 2px 0 0; }
+.layer { margin: 22px var(--pad) 8px; } .layer h3 { margin: 0; } .layer p { margin: 2px 0 0; }
 .guide { margin-bottom: 8px; }
-.guide h3.gsec { margin: 18px 0 6px; font-size: 16px; }
-.guide h3.ggrp { margin: 30px 0 4px; padding-bottom: 6px; font-size: 19px; border-bottom: 2px solid currentColor; }
+.guide h3.gsec { margin: 22px 0 6px; font-size: var(--t-md); }
+.guide h3.ggrp { margin: 30px 0 4px; padding-bottom: 6px; font-size: var(--t-lg); border-bottom: 2px solid currentColor; }
 .guide h3.gsec:first-of-type { margin-top: 4px; }
-.grow { display: grid; grid-template-columns: 9.5em 1fr auto; gap: 4px 12px; padding: 10px 0; border-top: 1px solid var(--line); align-items: start; }
+.grow { display: grid; grid-template-columns: 10em 1fr; gap: 6px 16px; padding: 12px 0; border-top: 1px solid var(--line); align-items: start; }
 .grow .gl { font-weight: 600; grid-column: 1; grid-row: 1; }
-.grow > .chip { grid-column: 3; grid-row: 1; justify-self: end; }
-.grow .gv { white-space: pre-wrap; min-width: 0; grid-column: 2; grid-row: 1; }
+.grow > .chip { grid-column: 1; grid-row: 2; justify-self: start; }
+.grow .gv { white-space: pre-wrap; min-width: 0; grid-column: 2; grid-row: 1 / span 2; }
 .grow .gv input { width: 100%; margin-top: 6px; }
-.grow .gv .who { font-size: 13px; }
+.grow .gv .who { font-size: var(--t-xs); }
 .gimgs { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 6px; margin-top: 8px; }
 .gimgs figure { margin: 0; } .gimgs img { width: 100%; display: block; border-radius: 8px; border: 1px solid var(--line); }
 .gimgs figcaption { font-size: 12px; text-align: center; margin-top: 2px; }
@@ -218,7 +226,7 @@ main { max-width: 1120px; margin: 0 auto; padding: 14px 12px 0; }
 .cfp .fr .big { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.25; }
 .cfp .fr .sm { font-size: 15px; color: var(--muted); }
 @media (max-width: 560px) { .cfp .fr { grid-template-columns: 1fr; gap: 2px; } }
-@media (max-width: 600px) { .grow { grid-template-columns: 1fr auto; } .grow > .chip { grid-column: 2; } .grow .gv { grid-column: 1 / -1; grid-row: 2; } }
+@media (max-width: 600px) { .grow { grid-template-columns: auto 1fr; gap: 6px 8px; } .grow > .chip { grid-column: 2; grid-row: 1; } .grow .gv { grid-column: 1 / -1; grid-row: 2; } }
 .logos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
 .logos figure { margin: 0; border-radius: 14px; padding: 8px 4px; display: grid; justify-items: center; gap: 6px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
 .logos img { width: 100%; max-width: 130px; height: auto; }
@@ -298,8 +306,8 @@ dialog::backdrop { background: rgba(46,32,25,.45); }
 /* 처음 들어올 때 끝난 단계 목록이 길어도 버튼이 창 아래에 보이게 */
 .acts.stick { position: sticky; bottom: 0; background: #fff; padding: 12px 0; box-shadow: 0 -1px 0 var(--line); }
 .toast { position: fixed; left: 50%; bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 14px); z-index: 60; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; display: flex; align-items: center; gap: 12px; background: var(--rye); color: var(--cream-text); border-radius: 14px; padding: 12px 12px 12px 16px; font-size: 14px; max-width: calc(100% - 32px); width: max-content; transition: opacity .2s, transform .26s; }
-.notice { max-width: 1120px; margin: 12px auto 0; padding: 0 12px; }
-.notice > div { display: flex; align-items: center; gap: 8px; background: var(--rye); color: var(--cream-text); border-radius: 14px; padding: 6px 6px 6px 16px; animation: drop .3s ease-out; }
+.notice { max-width: 1120px; margin: 12px auto 0; padding: 0 var(--gut); }
+.notice > div { display: flex; align-items: center; gap: 8px; background: var(--rye); color: var(--cream-text); border-radius: 14px; padding: 6px 6px 6px var(--pad); animation: drop .3s ease-out; }
 .notice .msg { flex: 1; text-align: left; font-weight: 700; color: inherit; min-height: 44px; }
 .notice .x { width: 44px; height: 44px; border-radius: 10px; color: inherit; font-size: 20px; }
 @keyframes drop { from { transform: translateY(-8px); opacity: 0; } }
@@ -309,7 +317,7 @@ dialog::backdrop { background: rgba(46,32,25,.45); }
 @media (min-width: 900px) {
     body { padding-bottom: 30px; padding-left: 92px; }
     nav.tabs { top: 0; bottom: 0; right: auto; width: 92px; height: auto; grid-template-columns: 1fr; grid-auto-rows: 84px; align-content: start; padding-top: 110px; border-top: 0; border-right: 1px solid var(--line); }
-    .head { max-width: 1120px; margin: 0 auto; }
+    .head { max-width: calc(1120px - 2 * var(--gut)); margin: 0 auto; padding-left: var(--pad); padding-right: var(--pad); }
     .two { display: grid; grid-template-columns: 1.5fr 1fr; gap: 12px; align-items: start; }
     .board { grid-template-columns: repeat(4, 1fr); }
     dialog { margin: auto; border-radius: 26px; }
@@ -703,10 +711,10 @@ function renderHead() {
     const cs = pd(S.info.consStart), ce = pd(S.info.consEnd);
     if (cs && today() >= cs && (!ce || today() <= ce)) meta.append(h('span', { text: `공사 ${Math.floor((today() - cs) / DAY / 7) + 1}주차` }));
     const steps = allFlows().flatMap(f => f.steps), done = steps.filter(finished).length;
-    meta.append(h('span', { text: `${steps.length}단계 중 ${done}단계 완료` }));
+    meta.append(h('span', {}, '할 일 ', h('b', { text: `${done}/${steps.length}` })));
     // 할 일 막대만 보면 브랜드가 밀린 것을 놓치므로 같은 줄에 둔다
     const bl = brandLeft();
-    if (bl) meta.append(h('button', { type: 'button', text: `브랜드 확인 남음 ${bl}`, onclick: () => go('brand') }));
+    if (bl) meta.append(h('button', { type: 'button', onclick: () => go('brand') }, '브랜드 확인 남음 ', h('b', { text: bl })));
     $('#bar').style.width = `${Math.round(done / steps.length * 100)}%`;
     $('#folderBtn').onclick = () => S.info.drive ? window.open(S.info.drive, '_blank', 'noopener') : go('info', 'f-drive');
 }
@@ -725,10 +733,10 @@ function renderNow() {
     const openDec = DECISIONS.filter(d => decUnlocked(d) && decStage(d[0]) < 2);
     const unanswered = QUESTIONS.filter(q => !ans(q).length).length;
     const newCount = S.log.filter(l => isNew(l.at) && l.by !== P.me).length;
-    if (!P.hidden.week) strip.append(h('button', { type: 'button', onclick: () => go('content') }, h('b', { class: 'num', text: `${S.shots.filter(x => x.week === weekId() && x.stage === 'posted').length}/3` }), h('span', { text: '업로드' })));
-    if (!P.hidden.decide) strip.append(h('button', { type: 'button', onclick: () => go('decide') }, h('b', { class: 'num', text: openDec.length }), h('span', { text: '전략' })));
-    if (!P.hidden.ask) strip.append(h('button', { type: 'button', onclick: () => go('info', 'questions') }, h('b', { class: 'num', text: unanswered }), h('span', { text: '질문' })));
-    if (!P.hidden.news) strip.append(h('button', { type: 'button', onclick: () => { P.mode = 'feed'; savePref(); render(); } }, h('b', { class: 'num', text: newCount }), h('span', { text: '소식' })));
+    if (!P.hidden.week) strip.append(h('button', { type: 'button', onclick: () => go('content') }, h('b', { class: 'num', text: `${S.shots.filter(x => x.week === weekId() && x.stage === 'posted').length}/3` }), h('span', { text: '이번 주 업로드' })));
+    if (!P.hidden.decide) strip.append(h('button', { type: 'button', onclick: () => go('decide') }, h('b', { class: 'num', text: openDec.length }), h('span', { text: '남은 전략' })));
+    if (!P.hidden.ask) strip.append(h('button', { type: 'button', onclick: () => go('info', 'questions') }, h('b', { class: 'num', text: unanswered }), h('span', { text: '남은 질문' })));
+    if (!P.hidden.news) strip.append(h('button', { type: 'button', onclick: () => { P.mode = 'feed'; savePref(); render(); } }, h('b', { class: 'num', text: newCount }), h('span', { text: '새 소식' })));
 
     const left = h('div', { class: 'stack' });
     let expanded = 0;
@@ -1195,7 +1203,6 @@ function guideSheet() {
         const n = gPending(), m = gVendor();
         topChip.className = 'chip ' + (n || m ? 'wait' : 'ok'); topChip.textContent = m ? `업체에서 받을 것 ${m}` : n ? '매장 확인 중' : '모두 정해짐';
         segBtns.forEach((b, i) => { b.textContent = Object.values(segLabel)[i](); });
-        const num = $('#brandLeftNum'), bl = brandLeft(); if (num) num.textContent = bl ? `매장 확인 남음 ${bl}` : '모두 정해짐';
         renderHead();
     };
     updTop();
@@ -1377,7 +1384,8 @@ const brandWaiting = () => BRAND.filter(([id]) => { const ds = S.dec[id]; return
 function renderBrand() {
     const v = $('#view-brand'); v.replaceChildren();
     const bl = brandLeft();
-    v.append(h('div', { class: 'title' }, h('h2', { text: '브랜드 기준' }), h('p', { class: 'num', id: 'brandLeftNum', text: bl ? `매장 확인 남음 ${bl}` : '모두 정해짐' })));
+    // 남은 수는 머리에 있으니 제목 옆에는 두지 않는다(같은 숫자를 두 번 보이지 않게)
+    v.append(h('div', { class: 'title' }, h('h2', { text: '브랜드 기준' }), bl ? null : h('p', { text: '모두 정해짐' })));
     const none = !BRAND.some(([id]) => decStage(id) === 2);
     v.append(h('p', { class: 'lead', text: none ? '아직 정해진 칸이 없어요. 모두 후보예요. 칸을 눌러 맞는지 확인하고, 다르면 고치거나 직접 적어 주세요.' : '간판, 인쇄물, SNS, 지도 글은 모두 이 기준을 따라요. 칸을 누르면 후보를 보고 고르거나 고칠 수 있어요.' }));
     const pre = pd(S.info.preopen), printBy = pre && new Date(pre.getTime() - 14 * DAY);
