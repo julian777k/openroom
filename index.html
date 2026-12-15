@@ -174,9 +174,10 @@ main { max-width: 1120px; margin: 0 auto; padding: 14px 12px 0; }
 .bsec { display: block; width: 100%; text-align: left; }
 .bsec .body { margin-top: 8px; white-space: pre-wrap; font-size: 15px; }
 .bsec .body + .body { border-top: 1px dashed var(--line); padding-top: 8px; }
-.logos { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-top: 10px; }
-.logos div { border-radius: 14px; padding: 16px; display: grid; place-items: center; box-shadow: inset 0 0 0 1px var(--line); }
-.logos img { width: 100%; max-width: 110px; height: auto; }
+.logos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
+.logos figure { margin: 0; border-radius: 14px; padding: 8px 4px; display: grid; justify-items: center; gap: 6px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+.logos img { width: 100%; max-width: 130px; height: auto; }
+.logos figcaption { font-size: 12.5px; color: var(--muted); text-align: center; }
 .swatches { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .swatches span { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
 .swatches i { width: 22px; height: 22px; border-radius: 6px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
@@ -421,6 +422,7 @@ const QUESTIONS = [
     ['말투', '우리 가게가 사람이라면 어떤 사람일까요? 말투, 옷차림, 손님을 맞는 모습을 적어 주세요.', 'tone', '말수는 적지만 물어보면 친절하게 알려 주는 동네 단골집 사장님. 앞치마에 밀가루가 묻어 있어요.', 'persona'],
     ['말투', '다른 가게 홍보에서 보기 싫었던 말이나 모습이 있나요? 우리는 하지 않을 것을 적어 주세요.', 'tone', '「역대급」 같은 과장, 다른 가게와 비교해 깎아내리는 말', 'nogo'],
     ['등록 이름', '네이버·카카오 지도와 인스타그램에 올릴 이름은 어느 것으로 할까요?', 'name', '가게이름 베이커리카페', 'mapname'],
+    ['로고', '로고는 어느 그림으로 할까요? 브랜드 화면 로고 칸에서 세 그림을 비교해 보세요.', 'logo', '③ 사워도우 덩이', 'logopick', ['① 원본', '② 반죽이 부풀어 말리는 그림', '③ 사워도우 덩이', '더 고쳐야 해요']],
     ['글자 로고', '간판과 포장에 쓸 영문 글자 로고는 어느 쪽인가요?', 'logo', '굵고 좁은 글씨 (빵 봉투)', 'wordmark'],
     ['글꼴', '홈페이지와 포장 디자인에 쓴 글꼴 이름을 디자인한 곳에서 받아 적어 주세요.', 'logo', '제목: OO체, 본문: 프리텐다드', 'font'],
     ['남은 빵', '그날 남은 빵은 어디로 가면 좋겠어요?', 'diff', '급식카드를 가진 동네 아이들이 가져가게 하기, 남은 빵으로 크바스 같은 빵 음료를 만들어 특별 메뉴로', 'leftover'],
@@ -1048,14 +1050,15 @@ const decided = (id) => (S.dec[id] || {}).final || '';
 // ─────────── 브랜드 ───────────
 // 브랜드 기준서: 전략 가운데 브랜드를 이루는 칸을 한 장에 모은다. 칸을 누르면 그 전략 창이 열려 후보를 고르고 확정한다
 const BRAND = [['name', '이름'], ['intro', '소개 세 문장'], ['target', '주로 올 손님'], ['diff', '근처와 다른 점'], ['tone', '말투'], ['words', '어려운 말 풀이'], ['claims', '쓰지 않을 말'], ['sig', '대표 빵과 음료'], ['logo', '로고·색·글꼴'], ['keyword', '동네 검색어']];
-// 로고는 서버에 SVG 글로 두고 img로만 띄운다(img 안의 SVG는 스크립트가 돌지 않는다)
-const svgImg = (s, alt) => typeof s === 'string' && s.trim().startsWith('<svg') ? h('img', { src: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s), alt }) : null;
+// 로고 후보 그림은 서버에 PNG 글로 두고(공개 저장소에 가게 그림을 두지 않으려고) 모양을 확인한 것만 img로 띄운다
+const pngOk = (s) => typeof s === 'string' && /^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(s);
 const hexes = (t) => [...new Set(t.match(/#[0-9A-Fa-f]{6}\b/g) || [])];
 const brandWaiting = () => BRAND.filter(([id]) => { const ds = S.dec[id]; return ds && ds.draft && !ds.likes[P.me]; }).length;
 function renderBrand() {
     const v = $('#view-brand'); v.replaceChildren();
     v.append(h('div', { class: 'title' }, h('h2', { text: '브랜드 기준' }), h('p', { class: 'num', text: `${BRAND.filter(([id]) => decStage(id) === 2).length}/${BRAND.length} 확정` })));
-    v.append(h('p', { class: 'lead', text: '간판, 인쇄물, SNS, 지도 글은 모두 이 기준을 따라요. 칸을 누르면 후보를 보고 고르거나 고칠 수 있어요.' }));
+    const none = !BRAND.some(([id]) => decStage(id) === 2);
+    v.append(h('p', { class: 'lead', text: none ? '아직 정해진 칸이 없어요. 모두 후보예요. 칸을 눌러 맞는지 확인하고, 다르면 고치거나 직접 적어 주세요.' : '간판, 인쇄물, SNS, 지도 글은 모두 이 기준을 따라요. 칸을 누르면 후보를 보고 고르거나 고칠 수 있어요.' }));
     const pre = pd(S.info.preopen), printBy = pre && new Date(pre.getTime() - 14 * DAY);
     const printLeft = printBy && Math.round((printBy - today()) / DAY);
     const leftQ = QUESTIONS.filter(q => BRAND.some(([id]) => id === q[2]) && !ans(q).length).length;
@@ -1072,7 +1075,8 @@ function renderBrand() {
         const d = decById(id), ds = dstate(id), st = decStage(id);
         const texts = ds.final ? [ds.final] : ds.draft ? [ds.draft] : ds.props.map(p => p.text);
         const chip = st === 2 ? ['ok', '확정'] : ds.draft ? ['wait', '좋아요 대기'] : ds.props.length ? ['', `후보 ${ds.props.length}`] : ['late', '빈칸'];
-        const logos = id === 'logo' ? [['#FFFFFF', assets.logo, '흰 바탕 로고'], ['#1C2C43', assets.logoLight, '남색 바탕 로고']].map(([bg, s, alt]) => { const img = svgImg(s, alt); return img ? h('div', { style: `background:${bg}` }, img) : null; }).filter(Boolean) : [];
+        const logos = id === 'logo' ? Object.values(assets.logos || {}).filter(x => x && pngOk(x.png)).sort((a, b) => a.n - b.n)
+            .map(x => h('figure', {}, h('img', { src: x.png, alt: x.label }), h('figcaption', { text: x.label }))) : [];
         const sw = id === 'logo' ? hexes(texts.join('\n')) : [];
         list.append(h('button', { type: 'button', class: 'card bsec', onclick: () => openDecision(d) },
             h('div', { class: 'row-between' }, h('h3', { text: label }), h('span', { class: 'chip ' + chip[0], text: chip[1] })),
